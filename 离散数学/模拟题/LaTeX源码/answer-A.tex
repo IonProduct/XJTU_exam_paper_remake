@@ -1,0 +1,126 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,fontset=none,a4paper,zihao=-4]{ctexart}
+\usepackage[hmargin=19mm,top=21mm,bottom=17mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,tikz,unicode-math}
+\setCJKmainfont{gbsn00lp.ttf}[AutoFakeBold=2]
+\setmainfont{STIXTwoText-Regular.otf}[
+  BoldFont=STIXTwoText-Bold.otf,ItalicFont=STIXTwoText-Italic.otf]
+\setmathfont{STIXTwoMath-Regular.otf}
+\XeTeXgenerateactualtext=1
+\newcommand{\Form}{A}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Ans}[1]{\textbf{#1}\enspace}
+\newcommand{\Part}[2]{\par\addvspace{1.05em}\noindent
+  {\zihao{4}\bfseries #1}\hfill{\zihao{5}#2 分}\par\nobreak\vspace{.35em}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.22em}
+\linespread{.94}
+\raggedbottom
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlist[enumerate]{label=\arabic*、,leftmargin=2em,labelsep=0em,
+  align=left,labelwidth=1.88em,itemsep=.23em,topsep=.18em,parsep=.24em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\zihao{5} 离散数学 II（模拟）}
+\fancyhead[R]{\zihao{5} \Form{} 卷参考答案}
+\fancyfoot[R]{\zihao{5}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\tikzset{ansvertex/.style={circle,draw,fill=white,inner sep=1pt,minimum size=5mm}}
+\newcommand{\Tree}[1]{%
+  \par\nopagebreak\smallskip\centering
+  \begin{tikzpicture}[x=1.04cm,y=.65cm,line width=.55pt,every node/.style={font=\footnotesize}]
+  \foreach \i/\x/\y in {0/0/0,1/1/1,2/1/-1,3/3/1,4/3/-1,5/4/0}
+    \node[ansvertex] (v\i) at (\x,\y) {$v_{\i}$};
+  \foreach \u/\v/\w in {#1}
+    \draw (v\u)--node[fill=white,inner sep=1pt] {\w} (v\v);
+  \end{tikzpicture}\par}
+\begin{document}
+{\centering\fontsize{20}{25}\selectfont\bfseries \Form{} 卷参考答案\par}
+\vspace{.36em}
+
+\Part{一、单项选择题}{20}
+\begin{enumerate}
+\item \Ans{A}$\{a\}\subseteq A$，故 $\{a\}\in2^{A}$，于是 $\{\{a\}\}\subseteq2^{A}$。
+\item \Ans{B}两式均表示属于 $A$ 和 $C$ 且不属于 $B$ 的元素。
+\item \Ans{D}同一等价类内的有序对全部属于 $R$，所以共有 $3^2+1^2+2^2=14$ 个。
+\item \Ans{B}$4,6$ 的公因数只有 $1,2$，其中只有 $2$ 在所给集合内。
+\item \Ans{D}$(g\circ f)(x)=x^6+1$，能取到且仅能取到 $[1,+\infty)$ 内的值。
+\item \Ans{B}所有函数共 $2^3$ 个，恰有两个常值函数未满射，故为 $2^3-2=6$。
+\item \Ans{B}任意 $x,y$ 都满足 $x^{-1}=x,\ y^{-1}=y,\ (xy)^{-1}=xy$，故 $xy=yx$。
+\item \Ans{B}在十阶循环群中 $\ord(a^k)=10/\gcd(10,k)$，所求依次为 $10,5$。
+\item \Ans{B}握手定理给出边数 $(3+3+2+2+2+2)/2=7$。
+\item \Ans{B}将 $K_{2,3}$ 中同属两点部的两个奇度顶点相连，新增一条边后全图连通且全为偶度。
+\end{enumerate}
+\Part{二、填空题}{20}
+\begin{enumerate}
+\item $\{0,2,4\}$。由 $(A\cup B)\setminus(A\cap B)$ 得到。
+\item $A\cap B$。同时为 $A$ 与 $B$ 的子集，等价于为 $A\cap B$ 的子集。
+\item $\{(0,2),(1,3),(0,3)\}$，分别由两条长度为二的路和一条长度为三的路产生。
+\item $\{4,6\}$。其余 $12$ 的真因子都在 $4$ 或 $6$ 的下方。
+\item 否，否。$1*1=2\notin X$，而对任何 $e\in X$ 都有 $(-1)*e\ge 1$。
+\item 循环。若 $G=\langle a\rangle$ 且 $H$ 非平凡，取使 $a^k\in H$ 的最小正整数 $k$。对指数用带余除法知 $H=\langle a^k\rangle$，平凡子群也由幺元生成。
+\item $9$。Dijkstra 算法所得距离按 $v_0,\dots,v_5$ 排列为 $(0,1,3,7,4,9)$，最短路可取 $v_0-v_1-v_2-v_4-v_3-v_5$。
+\item 不是。一部为 $\{a,c,e,g,j,m,o,q\}$，另一部为其余九点。二分图的圈长度为偶数，故图中的 $17$ 个顶点无法构成哈密顿圈。
+\item 是。把五边形的顶点依循环顺序映为 $1\mapsto2',\,2\mapsto3',\,3\mapsto4',\,4\mapsto5',\,5\mapsto1'$，弦 $13$ 映到 $2'4'$。
+\item 按 Kruskal 算法取边 $v_1v_2,v_0v_2,v_3v_4,v_3v_5,v_1v_3$，总权重为 $13$。
+{\Tree{1/2/1,0/2/2,3/4/2,3/5/3,1/3/5}}
+\end{enumerate}
+
+\newpage
+\Part{三、判断题}{20}
+\begin{enumerate}
+\item \Ans{T}任取 $a\in S$。由消去律，左乘映射 $x\mapsto a*x$ 与右乘映射 $x\mapsto x*a$ 都是单射。有限性使它们成为满射，故有 $b,c\in S$ 使 $a*b=e$、$c*a=e$。由结合律得 $c=c*(a*b)=(c*a)*b=b$，因此 $a$ 有双侧逆元。
+\item \Ans{T}由补集的德摩根律，$A\cap(B\cup C)'=(A\cap B')\cap(A\cap C')$。
+\item \Ans{F}非空集合上的空关系满足对称性、传递性，却缺少对角元素。
+\item \Ans{T}$f(x)=f(y)$ 蕴含 $(g\circ f)(x)=(g\circ f)(y)$，从而 $x=y$。
+\item \Ans{F}在三阶循环群中取生成元 $x$ 及 $m=6$，有 $x^6=e$，但 $6\nmid 3$。能从 $x^m=e$ 推出的是 $\ord(x)\mid m$。
+\item \Ans{T}在有限整环中，任一非零元的乘法映射因无零因子而为单射，故为满射，必能取到 $1$。
+\item \Ans{T}阶大于 $2$ 的元素与互异的逆元两两配对，且逆元阶数相同。
+\item \Ans{T}模 $11$ 下，$3^0,3^1,3^2,3^3,3^4$ 依次为 $1,3,9,5,4$，且 $3^5\equiv1\pmod{11}$。故 $3$ 的阶为 $5$，给出的 $G$ 恰是其生成的循环子群。映射 $[k]_5\mapsto 3^k\bmod 11$ 定义良好，双射且保运算。
+\item \Ans{T}从 $9$ 个孤立点出发，每加一条边至多让连通分支数减 $1$，故至少剩 $9-5=4$ 个。
+\item \Ans{T}连向叶顶点的边是割边，四边形里的每条边都在圈上。
+\end{enumerate}
+
+\Part{四、群上的等价关系}{12}
+\begin{enumerate}
+\item \textbf{自反性}\enspace $xx^{-1}=e\in H$。 \textbf{对称性}\enspace 若 $xy^{-1}\in H$，则 $yx^{-1}=(xy^{-1})^{-1}\in H$。 \textbf{传递性}\enspace 若 $xy^{-1},yz^{-1}\in H$，则 $xz^{-1}=(xy^{-1})(yz^{-1})\in H$。所以 $R$ 是等价关系。
+\item 由 $a^iRa^j$ 得 $a^{i-j}\in H$，即 $4\mid(i-j)$。反之也成立，故指数按模 $4$ 分类。全部等价类为 $\{e,a^4,a^8\}$、$\{a,a^5,a^9\}$、$\{a^2,a^6,a^{10}\}$、$\{a^3,a^7,a^{11}\}$。$a^7$ 属于最后一类。
+\end{enumerate}
+
+\newpage
+\Part{五、剩余类环中的子环}{12}
+\begin{enumerate}
+\item $S$ 含 $[0]$，且若 $x=[6]u,\ y=[6]v$，则
+\[
+x-y=[6](u-v)\in S,\qquad xy=[6]([6]uv)\in S.
+\]
+因此 $S$ 是子环。
+\item $[6]u$ 只由 $u$ 模 $3$ 的余数决定，故 $S=\{[0],[6],[12]\}$。
+\item 有零因子。$[6]\ne[0]$，但 $[6]^2=[36]=[0]$。
+\end{enumerate}
+
+\Part{六、简单无向图}{16}
+\begin{enumerate}
+\item \Ans{最多 $21$ 条。}任取一个连通分支，设它含 $k$ 个顶点，其中 $1\le k\le7$。至少缺少该分支和其余顶点之间的 $k(8-k)\ge7$ 条边，故总边数至多 $\binom{8}{2}-7=21$。$K_7$ 与一个孤立顶点的并达到上界。
+\item \Ans{$8$ 个面，面边界长度无法全相同。}欧拉公式给出 $f=2-8+14=8$。面边界长度之和为 $2\cdot14=28$。若每个面等长，长度须为 $28/8$，与长度为整数矛盾。
+\item \Ans{$13$ 个叶。}设叶数为 $\ell$。共有 $\ell+9$ 个顶点及 $\ell+8$ 条边。握手定理给出 $\ell+2\cdot2+3\cdot3+4\cdot4=2(\ell+8)$，解得 $\ell=13$。
+\item \textbf{欧拉图，是。}图连通，共用顶点度为 $4$，其余度均为 $2$。例如 $c-a-b-c-d-e-c$ 为欧拉回路。
+
+\textbf{哈密顿图，否。}删去割点 $c$ 后图不连通，而从哈密顿圈删去一个顶点应留下连接其余全部顶点的路径。
+
+\textbf{二分图，否。}图含三角形。
+
+\textbf{平面图，是。}题图已给出无交叉嵌入。
+\end{enumerate}
+
+\end{document}

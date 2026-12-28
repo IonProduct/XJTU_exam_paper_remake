@@ -1,0 +1,125 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,fontset=none,a4paper,zihao=-4]{ctexart}
+\usepackage[hmargin=19mm,top=21mm,bottom=17mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,tikz,unicode-math}
+\setCJKmainfont{gbsn00lp.ttf}[AutoFakeBold=2]
+\setmainfont{STIXTwoText-Regular.otf}[
+  BoldFont=STIXTwoText-Bold.otf,ItalicFont=STIXTwoText-Italic.otf]
+\setmathfont{STIXTwoMath-Regular.otf}
+\XeTeXgenerateactualtext=1
+\newcommand{\Form}{C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Ans}[1]{\textbf{#1}\enspace}
+\newcommand{\Part}[2]{\par\addvspace{1.05em}\noindent
+  {\zihao{4}\bfseries #1}\hfill{\zihao{5}#2 分}\par\nobreak\vspace{.35em}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.22em}
+\linespread{.94}
+\raggedbottom
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlist[enumerate]{label=\arabic*、,leftmargin=2em,labelsep=0em,
+  align=left,labelwidth=1.88em,itemsep=.23em,topsep=.18em,parsep=.24em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\zihao{5} 离散数学 II（模拟）}
+\fancyhead[R]{\zihao{5} \Form{} 卷参考答案}
+\fancyfoot[R]{\zihao{5}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\tikzset{ansvertex/.style={circle,draw,fill=white,inner sep=1pt,minimum size=5mm}}
+\newcommand{\Tree}[1]{%
+  \par\nopagebreak\smallskip\centering
+  \begin{tikzpicture}[x=1.04cm,y=.65cm,line width=.55pt,every node/.style={font=\footnotesize}]
+  \foreach \i/\x/\y in {0/0/0,1/1/1,2/1/-1,3/3/1,4/3/-1,5/4/0}
+    \node[ansvertex] (v\i) at (\x,\y) {$v_{\i}$};
+  \foreach \u/\v/\w in {#1}
+    \draw (v\u)--node[fill=white,inner sep=1pt] {\w} (v\v);
+  \end{tikzpicture}\par}
+\begin{document}
+{\centering\fontsize{20}{25}\selectfont\bfseries \Form{} 卷参考答案\par}
+\vspace{.36em}
+
+\Part{一、单项选择题}{20}
+\begin{enumerate}
+\item \Ans{D}该集合恰为 $2^{\{a,b\}}$。
+\item \Ans{A}有 $A=(-\infty,-\sqrt2)\cup(\sqrt2,+\infty)$ 与 $B=(-1/2,+\infty)$，因此 $A\setminus B=(-\infty,-\sqrt2)$，$B\setminus A=(-1/2,\sqrt2]$。
+\item \Ans{B}除了恒等关系中的有序对，只有 $(1,4),(4,1)$ 把不同的元素配到同一类。
+\item \Ans{C}$4,10$ 的最小公倍数为 $20$，且 $20$ 属于所给集合。
+\item \Ans{B}$f(z,0)=z$，故 $f$ 满射。$g$ 的值均非负，故 $g$ 非满射。
+\item \Ans{D}$2^{A}$ 含 $8$ 个元素，函数数为 $2^8=256$。
+\item \Ans{B}写 $m=qd+r$，$0\le r<d$，则 $x^r=x^m(x^d)^{-q}=e$，由阶的最小性知 $r=0$。
+\item \Ans{A}若 $r$ 是加法群的生成元，则 $(mr)(nr)=mn(r^2)=(nr)(mr)$。
+\item \Ans{C}取四边形 $C_4$ 和独立的一条边 $K_2$ 的并，所得二分图的度数序列为 $(1,1,2,2,2,2)$。
+\item \Ans{C}割边两端 $c,d$ 为仅有的奇度点。加一条边需要再加 $cd$，但该边已存在。加两条边则需要一个同时不与 $c,d$ 相邻的中间点，图中没有。加 $ce,ea,ad$ 三条边可使全图各点均为偶度。
+\end{enumerate}
+
+\Part{二、填空题}{20}
+\begin{enumerate}
+\item $(-\infty,-\sqrt2)$。由 $B=(-1/2,+\infty)$ 去掉 $A$ 中属于 $B$ 的部分。
+\item $B$。由 $A\subseteq B$ 得 $2^{A}\subseteq2^{B}$。
+\item $6$。从 $1$ 和 $2$ 均可沿正长度路到达 $1,2,4$，从 $3,4$ 均无出边。
+\item $\varnothing$。下界的第二坐标必须同时整除 $2,3$，而符合条件的 $1$ 不在第二坐标集。
+\item 是，否。正有理数做 $ab/(a+b)$ 后仍为正有理数。若有幺元 $e$，代入 $a=1$ 得 $e/(1+e)=1$，矛盾。
+\item $10$。$\ord(a^3)=10/\gcd(10,3)=10$。
+\item $11$。Dijkstra 算法从 $v_0$ 出发得到距离 $(0,3,5,7,10,11)$，最短路为 $v_0-v_2-v_3-v_4-v_5$。
+\item 不是。两个三角形之间只有割边 $cd$，任何圈都不经过这条割边。
+\item 是。将 $1,2,3,4,5$ 依次映到 $4',5',1',2',3'$，保持五边形边，并将弦 $13,24$ 分别映到 $1'4',2'5'$。
+\item 按 Kruskal 算法取边 $v_2v_4,v_0v_1,v_3v_5,v_1v_2,v_3v_4$，总权重为 $13$。
+{\Tree{2/4/1,0/1/2,3/5/2,1/2/3,3/4/5}}
+\end{enumerate}
+
+\newpage
+\Part{三、判断题}{20}
+\begin{enumerate}
+\item \Ans{F}三阶循环群的元素阶分别为 $1,3,3$，其中没有二阶元素。
+\item \Ans{T}从子集中的任意元素开始，若它不是极小元就选一个严格更小的元素。子集有限，下降过程会停止于某个极小元。
+\item \Ans{T}由拉格朗日定理，$4$ 不整除 $6$。
+\item \Ans{T}模素数 $m$ 的任一非零剩余类都与 $m$ 互素，因而都有乘法逆元。
+\item \Ans{F}取 $A=\Z$、$B=\Z\setminus\{0\}$，则 $A\setminus B=\{0\}$ 只有一个元素，与 $A$ 不等势。
+\item \Ans{T}传递闭包按定义是包含原关系的最小传递关系。
+\item \Ans{F}握手定理给出的度数总和是边数的两倍。
+\item \Ans{T}子环继承域的乘法交换律，且含有非零幺元 $1_F$。若 $ab=0$ 且 $a,b\in R$，在 $F$ 中必有 $a=0$ 或 $b=0$。故 $R$ 是含幺、交换且无零因子的非零环，即整环。
+\item \Ans{F}四边形有两组不同的完美匹配，每组由两条对边组成。
+\item \Ans{T}$ad,be,cf$ 可同时选入匹配。图仅有六个顶点，所以匹配至多含三条边。
+\end{enumerate}
+
+\Part{四、群上的等价关系}{12}
+\begin{enumerate}
+\item $R$ 由 $x^3=y^3$ 定义，等号的自反、对称、传递性直接给出这三项性质。幺元的类为 $K=\{x:x^3=e\}$。它包含 $e$，且对 $x,y\in K$ 有 $(xy^{-1})^3=x^3(y^3)^{-1}=e$，其中使用了交换律。因此 $K$ 是子群。
+\item 在 $ N_{18}$ 的加法下，$xRy$ 等价于 $3(x-y)\equiv0\pmod{18}$，即 $x\equiv y\pmod6$。全部等价类为 $\{[r],[r+6],[r+12]\}$，其中 $r=0,1,2,3,4,5$。
+\end{enumerate}
+
+\newpage
+\Part{五、剩余类环中的子环与幺元}{12}
+\begin{enumerate}
+\item $15\mid 3k$ 等价于 $5\mid k$，故 $S=\{[0],[5],[10]\}$。若 $x,y\in S$，则 $[3](x-y)=[0]$ 且 $[3](xy)=([3]x)y=[0]$。非空且对减法、乘法封闭，故为子环。
+\item 幺元是 $[10]$。它乘 $[0]$、$[5]$、$[10]$ 依次得 $[0]$、$[5]$、$[10]$，乘法可交换。
+\item 无零因子。除与幺元相乘外，只需检查 $[5]^2=[25]=[10]\ne[0]$。
+\end{enumerate}
+
+\Part{六、简单无向图}{16}
+\begin{enumerate}
+\item \Ans{一定连通且有哈密顿圈。}每个连通分支至少有 $7$ 个顶点，共 $12$ 个顶点，因此只可能有一个分支。由 Dirac 定理，最小度数 $\delta=6\ge12/2$，所以存在哈密顿圈。
+
+也可直接取一条最长路 $v_1,\ldots,v_k$。两端的所有邻点都在路上。满足 $v_1v_{i+1}$ 为边的下标 $i$ 至少有 $6$ 个，满足 $v_iv_k$ 为边的也至少有 $6$ 个。因 $1\le i\le k-1\le11$，两组下标必相交，沿 $v_1,\ldots,v_i,v_k,\ldots,v_{i+1},v_1$ 得到一个经过原路全部顶点的圈。若圈外有顶点，由连通性可从圈外经一条连到圈上的边进入该圈，沿圈走出一条更长的路，矛盾。
+\item \Ans{$5$ 个面，每个面的边界长均为 $4$。}由欧拉公式 $f=2-7+10=5$。二分图的面边界是偶长度闭游走。图简单且无割边，排除了长度 $1$ 和 $2$，故每个面边界长至少为 $4$。各面边界长度之和为 $2\cdot10=20$，于是五个面都恰长 $4$。
+\item \Ans{至少删 $5$ 条边。}设 $v$ 为删边后出现的割点，在 $G-v$ 中取一个分支，大小为 $k$，其中 $1\le k\le5$。该分支与其余 $6-k$ 个顶点之间的 $k(6-k)\ge5$ 条边都已删除。取相邻顶点 $u,v$，删去 $u$ 与除 $v$ 外的其余五点之间的边，此时 $u$ 为叶，$v$ 为割点，图保持连通。
+\item \textbf{欧拉图，是。}两部大小为 $2$ 和 $4$，各顶点度为 $4$ 或 $2$，且图连通。
+
+\textbf{哈密顿图，否。}哈密顿圈须交替经过两部，故要求两部大小相等。
+
+\textbf{二分图，是。}两部可取 $\{u,v\}$ 和 $\{w_1,w_2,w_3,w_4\}$。
+
+\textbf{平面图，是。}四条 $u-w_i-v$ 路径可像题图一样无交叉地并排布置。
+\end{enumerate}
+
+\end{document}

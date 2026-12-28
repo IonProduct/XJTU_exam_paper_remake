@@ -1,0 +1,362 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,fontset=none,a4paper]{ctexart}
+\usepackage[a4paper,margin=0pt]{geometry}
+\usepackage{amsmath,amssymb,enumitem,graphicx,adjustbox,tikz,lastpage,unicode-math}
+\setCJKmainfont{gbsn00lp.ttf}[AutoFakeBold=2]
+\setmainfont{STIXTwoText-Regular.otf}[
+  BoldFont=STIXTwoText-Bold.otf,ItalicFont=STIXTwoText-Italic.otf]
+\setmathfont{STIXTwoMath-Regular.otf}
+\XeTeXgenerateactualtext=1
+\definecolor{paperink}{HTML}{171717}
+\definecolor{captionink}{HTML}{595959}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlist[enumerate]{label=\arabic*、,leftmargin=22bp,labelsep=0pt,
+  align=left,labelwidth=22bp,itemsep=16bp,topsep=5bp,parsep=0pt,partopsep=0pt}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\blank}{\rule[-.18ex]{2.0em}{.50bp}}
+\newcommand{\judge}{\hfill\mbox{（\hspace{.20em}）}}
+\newcommand{\pts}[1]{\hfill\mbox{\fontsize{10bp}{12bp}\selectfont（#1 分）}}
+\newcommand{\Part}[1]{\par\noindent{\bfseries #1}\par\vspace{4bp}}
+\newcommand{\Choice}{\Part{一、单项选择题（每题 2 分，共 20 分）}}
+\newcommand{\FillStart}{\Part{二、填空题（每题 2 分，共 20 分）}}
+\newcommand{\JudgmentStart}{%
+  \Part{三、请判断下述命题的正确性（共 20 分）}%
+  {\fontsize{10.5bp}{15bp}\selectfont
+    用 T 表示正确，F 表示错误。每题判断 1 分，第（1）、（5）、（8）题另写理由，分别为 3、3、4 分。\par}%
+}
+\newenvironment{examchoices}[1][]{%
+  \begin{enumerate}[itemsep=8.4bp,topsep=4bp,#1]}{\end{enumerate}}
+\newcommand{\Option}[2]{#1.\,#2}
+\newcommand{\options}[4]{%
+  \par\nobreak
+  \noindent\makebox[.515\linewidth][l]{\Option{A}{#1}}\Option{B}{#2}\par\nobreak
+  \noindent\makebox[.515\linewidth][l]{\Option{C}{#3}}\Option{D}{#4}\par}
+\newcommand{\shortoptions}[4]{%
+  \par\nobreak\noindent
+  \makebox[.2575\linewidth][l]{\Option{A}{#1}}%
+  \makebox[.2575\linewidth][l]{\Option{B}{#2}}%
+  \makebox[.2575\linewidth][l]{\Option{C}{#3}}\Option{D}{#4}\par}
+
+% 卷首信息。考试类别的空框可用 \checkmark 勾选。
+\newcommand{\ExamCourse}{离散数学 II（模拟）}
+\newcommand{\ExamForm}{D}
+\newcommand{\ExamCollege}{}
+\newcommand{\ExamDate}{}
+\newcommand{\ExamClass}{}
+\newcommand{\ExamName}{}
+\newcommand{\ExamStudentID}{}
+\newcommand{\ExamMidtermMark}{}
+\newcommand{\ExamFinalMark}{}
+
+\newcommand{\ExamCoordinates}{%
+  \begin{tikzpicture}[remember picture,overlay]
+  \begin{scope}[shift={(current page.north west)},x=1bp,y=-1bp,
+    draw=paperink,text=paperink,inner sep=0pt,outer sep=0pt]}
+\newcommand{\EndExamCoordinates}{\end{scope}\end{tikzpicture}\par}
+\newcommand{\ExamPage}{%
+  \null\par\noindent\ExamCoordinates
+    \draw[line width=.62bp] (74.8,34.7) rectangle (543.6,779.1);
+    \node[anchor=base east,font=\fontsize{10bp}{12bp}\selectfont]
+      at (543.6,793.0) {第 \thepage\ 页 / 共 \pageref{LastPage}\ 页};
+  \EndExamCoordinates}
+\newcommand{\ExamCover}{%
+  \noindent\ExamCoordinates
+  \node[anchor=base west,font=\fontsize{22bp}{23bp}\selectfont\bfseries]
+    at (160.5,75.0) {西安交通大学考试题};
+  \draw[line width=.45bp] (414.5,56.2) rectangle (530.8,104.3);
+  \draw[line width=.45bp] (472.6,56.2)--(472.6,104.3);
+  \node[anchor=base,font=\fontsize{19bp}{20bp}\selectfont\bfseries]
+    at (443.6,87.0) {成绩};
+  \node[anchor=base west,font=\fontsize{15bp}{16bp}\selectfont\bfseries]
+    at (96.5,121.7) {课　程};
+  \draw[line width=.5bp] (154.5,124.7)--(291,124.7);
+  \node[anchor=base,font=\fontsize{11.5bp}{13bp}\selectfont\bfseries]
+    at (222.75,121.2) {\ExamCourse\enspace\ExamForm\ 卷};
+  \begin{scope}[font=\fontsize{11bp}{12bp}\selectfont]
+    \node[anchor=base west] at (95.6,148.2) {学　　院};
+    \node[anchor=base west] at (95.6,172.2) {专业班号};
+    \node[anchor=base west] at (95.6,196.2) {姓　　名};
+    \node[anchor=base west] at (275,148.2) {考 试 日 期};
+    \node[anchor=base west] at (266.0,196.2) {学　号};
+    \node[anchor=base west] at (421.6,196.2) {期中};
+    \node[anchor=base west] at (481.6,196.2) {期末};
+    \node[anchor=base] at (207,148.2) {\ExamCollege};
+    \node[anchor=base] at (207,172.2) {\ExamClass};
+    \node[anchor=base] at (207,196.2) {\ExamName};
+    \node[anchor=base] at (392.8,148.2) {\ExamDate};
+    \node[anchor=base] at (332.4,196.2) {\ExamStudentID};
+  \end{scope}
+  \draw[line width=.52bp]
+    (158.7,151.2)--(255.3,151.2)
+    (158.7,175.2)--(255.3,175.2)
+    (158.7,199.2)--(255.3,199.2)
+    (338,151.2)--(448.0,151.2)
+    (298.0,199.2)--(366.8,199.2)
+    (446.0,180.8) rectangle (467.6,203.1)
+    (506.0,180.8) rectangle (527.6,203.1);
+  \node at (456.8,192.0) {$\ExamMidtermMark$};
+  \node at (516.8,192.0) {$\ExamFinalMark$};
+  \EndExamCoordinates}
+
+% 若题干增删导致换行变化，可调各页的区块纵坐标。
+\newsavebox{\ExamBlock}
+\newcommand{\ExamAt}[2]{%
+  \sbox{\ExamBlock}{\begin{minipage}[t]{449bp}%
+    \linespread{1}\fontsize{13bp}{20.8bp}\selectfont\color{paperink}\setlength{\parskip}{0pt}#2%
+    \end{minipage}}%
+  \typeout{EXAMBLOCK page=\thepage\space top=#1 height=\the\dimexpr\ht\ExamBlock+\dp\ExamBlock\relax}%
+  \noindent\ExamCoordinates
+    \node[anchor=north west] at (84.7,#1) {\usebox{\ExamBlock}};
+  \EndExamCoordinates}
+\newcommand{\graphcaption}[1]{%
+  \par\vspace{5bp}{\fontsize{9bp}{12bp}\selectfont\color{captionink}#1\par}}
+\newcommand{\ExamScaled}[4]{%
+  \adjustbox{width=#1,max totalheight=#2}{#3}\graphcaption{#4}}
+\newcommand{\ExamPair}[8]{%
+  \noindent\begin{minipage}[c]{.49\linewidth}\centering
+    \ExamScaled{#1}{#2}{#3}{#4}%
+  \end{minipage}\hfill
+  \begin{minipage}[c]{.49\linewidth}\centering
+    \ExamScaled{#5}{#6}{#7}{#8}%
+  \end{minipage}\par}
+
+\tikzset{
+  examgraph/.style={line width=.58pt,every node/.style={font=\footnotesize}},
+  vertex/.style={circle,draw,fill=white,inner sep=0pt,minimum size=4.5mm},
+  arc/.style={->,>=stealth},
+  weight/.style={fill=white,inner sep=1pt}
+}
+
+\newcommand{\dWheel}{%
+  \begin{tikzpicture}[examgraph]
+    \foreach \i in {0,...,4}{
+      \node[vertex] (v\i) at ({90+72*\i}:1.47cm) {\i};
+    }
+    \node[vertex] (z) at (0,0) {$z$};
+    \draw (v0)--(v1)--(v2)--(v3)--(v4)--(v0);
+    \foreach \i in {0,...,4} \draw (z)--(v\i);
+  \end{tikzpicture}}
+
+\newcommand{\dShortest}{%
+  \begin{tikzpicture}[examgraph,x=1.04cm,y=.73cm]
+    \foreach \n/\x/\y in {s/0/0,a/1.2/1,b/1.2/-1,c/3/1,d/3/-1,t/4.2/0}{
+      \node[vertex] (\n) at (\x,\y) {$\n$};
+    }
+    \draw[arc] (s)--node[weight,above left] {3} (a);
+    \draw[arc] (s)--node[weight,below left] {1} (b);
+    \draw[arc] (b)--node[weight,left] {1} (a);
+    \draw[arc] (a)--node[weight,above] {2} (c);
+    \draw[arc] (b)--node[weight,below] {7} (d);
+    \draw[arc] (c)--node[weight,right] {1} (d);
+    \draw[arc] (c)--node[weight,above right] {5} (t);
+    \draw[arc] (d)--node[weight,below right] {2} (t);
+  \end{tikzpicture}}
+
+\newcommand{\dDegrees}{%
+  \begin{tikzpicture}[examgraph,x=.99cm,y=.9cm]
+    \foreach \n/\x/\y in {a/0/1,b/2/1,c/2/0,d/0/0}{
+      \node[vertex] (\n) at (\x,\y) {$\n$};
+    }
+    \draw[arc] (a) to[bend left=19] (b);
+    \draw[arc] (b) to[bend left=19] (a);
+    \draw[arc] (b) to[bend left=19] (c);
+    \draw[arc] (c) to[bend left=19] (b);
+    \draw[arc] (b)--(d);
+    \draw[arc] (c)--(d);
+    \draw[arc] (d)--(a);
+  \end{tikzpicture}}
+
+\newcommand{\dMatching}{%
+  \begin{tikzpicture}[examgraph,x=1.02cm,y=.48cm]
+    \foreach \i in {1,...,4}{
+      \node[vertex] (u\i) at (0,{-\i}) {$u_{\i}$};
+      \node[vertex] (v\i) at (2.6,{-\i}) {$v_{\i}$};
+    }
+    \foreach \i/\j in {1/1,1/2,2/1,3/1,3/2,4/2,4/3,4/4} \draw (u\i)--(v\j);
+  \end{tikzpicture}}
+
+\newcommand{\dWeightedTree}{%
+  \begin{tikzpicture}[examgraph,x=.95cm,y=.57cm]
+    \foreach \n/\x/\y in {a/0/1,b/2/1,c/2/-1,d/0/-1,e/1/2.3}{
+      \node[vertex] (\n) at (\x,\y) {$\n$};
+    }
+    \draw (a)--node[weight,above] {3} (b);
+    \draw (b)--node[weight,right] {2} (c);
+    \draw (c)--node[weight,below] {1} (d);
+    \draw (d)--node[weight,left] {2} (a);
+    \draw (a)--node[weight,above right] {4} (c);
+    \draw (a)--node[weight,above left] {4} (e);
+    \draw (b)--node[weight,above right] {4} (e);
+  \end{tikzpicture}}
+
+\newcommand{\dChordedCycle}{%
+  \begin{tikzpicture}[examgraph]
+    \foreach \n/\a in {a/90,b/150,c/210,d/270,e/330,f/30}
+      \node[vertex] (\n) at (\a:1.33cm) {$\n$};
+    \draw (a)--(b)--(c)--(d)--(e)--(f)--(a) (a)--(d);
+  \end{tikzpicture}}
+
+\newcommand{\dComponents}{%
+  \begin{tikzpicture}[examgraph,x=1cm,y=.62cm]
+    \foreach \n/\x/\y in {a/0/0,b/1.5/0,c/3.1/1,d/4.5/1,e/3.1/-1,f/4.5/-1}{
+      \node[vertex] (\n) at (\x,\y) {$\n$};
+    }
+    \foreach \u/\v in {a/b,c/d,e/f}{
+      \draw[arc] (\u) to[bend left=19] (\v);
+      \draw[arc] (\v) to[bend left=19] (\u);
+    }
+    \draw[arc] (b)--(c);
+    \draw[arc] (b)--(e);
+  \end{tikzpicture}}
+
+\begin{document}
+\ExamPage
+\ExamCover
+\ExamAt{214}{%
+% 《离散小助手 2025–2026（秋）》第 1–4、6 章范围。
+\Choice
+\begin{examchoices}
+\item 对每个正整数 $n$，设 $A_n=(-1/n,n)$。记 $U=\bigcup_{n\ge1}A_n$、$I=\bigcap_{n\ge1}A_n$，则 $(U,I)$ 为 \judge
+  \options{$((-1,+\infty),[0,1))$}{$(\R,[0,1])$}{$((-1,+\infty),(0,1))$}{$([{-1},+\infty),[0,1))$}
+\item 集合 $\{1,2,3\}$ 上的关系 $R$，按 $1,2,3$ 排列的关系矩阵为 $\left(\begin{smallmatrix}1&1&0\\0&1&1\\0&0&1\end{smallmatrix}\right)$。\\自反、反对称、传递三性依次是否成立（T 为成立，F 为不成立）？ \judge
+  \shortoptions{TTT}{TTF}{TFT}{FTF}
+\item 设 $f:\Z\to 2\Z$、$f(n)=4n$，$g:2\Z\to\Z$、$g(2n)=n+1$。正确的是 \judge
+  \shortoptions{$g^{-1}(n)=2n$}{$g\circ f$ 是双射}{$g^{-1}(n)=2n-2$}{$f$ 是满射}
+\item 下列集合中，属于可数无穷集的是 \judge
+  \shortoptions{$2^{\Z}$}{$(0,1)$}{$\R\setminus\Q$}{$\Z\times\Q$}
+\item 在 $\R_{>0}$ 上定义 $x*y=(xy)^2$。关于运算 $*$，正确的是 \judge
+  \shortoptions{满足结合律}{存在幺元}{满足交换律}{元素均幂等}
+\item 在由 $u$ 生成的循环半群中，$u,u^2,u^3$ 两两不同且 $u^4=u^2$。其幂等元为 \judge
+  \shortoptions{$u$}{$u^2$}{$u^3$}{不存在}
+\item 设 $a$ 是 $18$ 阶循环群的生成元，则 $a^3$ 的阶为 \judge
+\shortoptions{$2$}{$3$}{$5$}{$6$}
+\item 下列集合沿用通常的实数加法和乘法，能够构成域的是 \judge
+  \options{$\Z$}{$\Q_{\ge0}$}{$\{a+b\sqrt2:a,b\in\Z\}$}{$\{a+b\sqrt2:a,b\in\Q\}$}
+\end{examchoices}
+}
+
+\newpage
+
+\ExamPage
+\ExamAt{43}{%
+\begin{examchoices}[start=9]
+\item 五阶简单无向图 $G$ 有一个度为 $4$ 的顶点。关于补图 $\overline G$，必有 \judge
+  \options{一定连通}{至少有一个孤立顶点}{与 $G$ 同构}{是一棵树}
+\end{examchoices}
+}
+\ExamAt{136}{%
+\begin{examchoices}[start=10]
+\item 在保留全部顶点的条件下，从图示无向图中至少删去 \judge 条边可以得到一棵生成树。
+  \shortoptions{$3$}{$4$}{$5$}{$6$}
+\end{examchoices}
+}
+\ExamAt{218}{%
+{\centering
+\ExamScaled{119bp}{117bp}{\dWheel}{一、10 题图}
+\par}
+}
+\ExamAt{366}{%
+\FillStart
+\begin{enumerate}[itemsep=15bp]
+\item 设 $A,B$ 为同一全集的子集，$|A|=3$，则 $|2^{A}|=$\blank。用 $\phi_A(x),\phi_B(x)$ 表示补集 $(A\cup B)'$ 的特征函数 $\phi_{(A\cup B)'}(x)=$\blank。
+\item 集合 $\{1,2,3\}$ 上的关系 $R=\{(1,2),(2,2),(2,3)\}$。约定关系从左向右复合，$R^{-1}$ 的定义域为 \blank，并把 $R^{-1}\circ R$ 写成两个集合的叉积 \blank。
+\item 设 $R=\{(1,4),(3,4),(2,5)\}$ 是 $\{1,2,3,4,5,6\}$ 上的关系。包含 $R$ 的最小等价关系所诱导的划分为 \blank。
+\item 整数集 $\Z$ 取通常的 $\le$。它是否为全序集、是否为良序集？依次填 \blank、\blank。
+\item 模 $14$ 的剩余类环中，$[3]$ 的乘法逆元为 \blank。满足 $[6]x=[0]$ 的非零元素为 \blank。
+\item $15$ 阶循环群 $G=\langle a\rangle$ 的生成元共有 \blank 个。令 $H=\langle a^3\rangle$，则 $H$ 在 $G$ 中的不同左陪集共有 \blank 个。
+\end{enumerate}
+}
+
+\newpage
+
+\ExamPage
+\ExamAt{43}{%
+\begin{enumerate}[start=7]
+\item 求图中从 $s$ 到 $t$ 的一条最短有向路径与路长。路径为 \blank，路长为 \blank。
+\item 图中顶点 $b$ 的出度和入度分别为 \blank、\blank。
+\end{enumerate}
+}
+\ExamAt{127}{%
+\ExamPair{187bp}{111bp}{\dShortest}{二、7 题图}{130bp}{111bp}{\dDegrees}{二、8 题图}
+}
+\ExamAt{278}{%
+\begin{enumerate}[start=9]
+\item 图示二分图的最大匹配大小为 \blank，写出一组最大匹配 \blank。
+\item 图示带权图的最小生成树总权重为 \blank，最小生成树 \blank（填“唯一”或“不唯一”）。
+\end{enumerate}
+}
+\ExamAt{350}{%
+\ExamPair{185bp}{111bp}{\dMatching}{二、9 题图}{164bp}{111bp}{\dWeightedTree}{二、10 题图}
+}
+\ExamAt{501}{%
+\JudgmentStart
+\begin{enumerate}[itemsep=14bp]
+\item 对任意集合 $A,B,C$，若 $A\oplus C=B\oplus C$，则 $A=B$。
+\item 若二元关系 $R$ 是反对称的，则逆关系 $R^{-1}$ 也是反对称的。
+\item 两个可数无穷集的交集一定是可数无穷集。
+\item 若两个半群同构，则一个半群存在双侧幺元当且仅当另一个也存在双侧幺元。
+\item 群同态一定保持有限阶元素的阶。
+\end{enumerate}
+}
+
+\newpage
+
+\ExamPage
+\ExamAt{43}{%
+\begin{enumerate}[start=6]
+\item 若 $F$ 是域，$a,b\in F$ 且 $a^2=b^2$，则 $a=b$ 或 $a=-b$。
+\item 连通无向图的任意生成子图都是连通图。
+\item 每个强连通有向图都有一条有向哈密顿圈。
+\item 若两个简单无向图同构，则它们的补图也同构。
+\item 图示无向图删去一条边后，可以得到一棵生成树。
+\end{enumerate}
+}
+\ExamAt{288}{%
+\noindent\hfill\begin{minipage}[t]{.49\linewidth}\centering
+\ExamScaled{130bp}{111bp}{\dChordedCycle}{三、10 题图}
+\end{minipage}
+}
+\ExamAt{485}{%
+\Part{四、群上的等价关系与积半序（12 分）}
+\begin{enumerate}
+\item 在加法群 $N_8$ 上定义 $xRy$ 当且仅当 $x=y$ 或 $x=-y$。证明 $R$ 是等价关系，并列出全部等价类。\pts{6}
+\item 令 $X=\{0,1\}$ 取通常次序，$Y=\{2,3,6\}$ 按整除排序。在 $X\times Y$ 上规定
+$(x,y)\preceq(x',y')$ 当且仅当 $x\le x'$ 且 $y\mid y'$。证明这是半序，画出哈斯图，并求 $\{(1,2),(0,3)\}$ 的上确界，判断其下确界是否存在。\pts{6}
+\end{enumerate}
+}
+
+\newpage
+
+\ExamPage
+\ExamAt{47}{%
+\Part{五、子环的交与并（12 分）}
+在整数环 $\Z$ 中，令 $S=2\Z$，$T=3\Z$。本题的子环允许没有乘法幺元。
+\begin{enumerate}
+\item 证明 $S$ 和 $T$ 都是 $\Z$ 的子环。\pts{4}
+\item 求 $S\cap T$，并判断 $S\cup T$ 是否为子环，说明理由。\pts{4}
+\item 设 $U,V$ 为同一环的子环。证明\\$U\cup V$ 为子环当且仅当 $U\subseteq V$ 或 $V\subseteq U$。\pts{4}
+\end{enumerate}
+}
+\ExamAt{249}{%
+\Part{六、图论综合（16 分）}
+\begin{enumerate}
+\item 有向图的顶点顺序为 $a,b,c,d$，弧为 $a\to b,b\to a,b\to c,c\to d,d\to c$。写出邻接矩阵和可达矩阵（可达按存在正长度有向路计）。\pts{4}
+\item 两个四边形 $a-b-c-d-a$、$a-b-f-e-a$ 共用边 $ab$，组成无向图。写出一条欧拉路和一条哈密顿圈。\pts{4}
+\item 一个连通简单平面图有 $10$ 个顶点和 $17$ 条边。每个面的边界长为 $3$ 或 $4$（含外部面），求这两类面的个数。\pts{4}
+\item 写出下图的全部强连通支，并判断它具有强连通、单向连通、弱连通中的哪些性质，说明理由。\pts{4}
+\end{enumerate}
+}
+\ExamAt{544}{%
+{\centering
+\ExamScaled{191bp}{115bp}{\dComponents}{六、4 题图}
+\par}
+}
+\end{document}

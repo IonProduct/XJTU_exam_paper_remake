@@ -1,0 +1,125 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+\documentclass[UTF8,fontset=none,a4paper,zihao=-4]{ctexart}
+\usepackage[hmargin=19mm,top=21mm,bottom=17mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,enumitem,fancyhdr,tikz,unicode-math}
+\setCJKmainfont{gbsn00lp.ttf}[AutoFakeBold=2]
+\setmainfont{STIXTwoText-Regular.otf}[
+  BoldFont=STIXTwoText-Bold.otf,ItalicFont=STIXTwoText-Italic.otf]
+\setmathfont{STIXTwoMath-Regular.otf}
+\XeTeXgenerateactualtext=1
+\newcommand{\Form}{B}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pow}{\mathcal P}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Ans}[1]{\textbf{#1}\enspace}
+\newcommand{\Part}[2]{\par\addvspace{1.05em}\noindent
+  {\zihao{4}\bfseries #1}\hfill{\zihao{5}#2 分}\par\nobreak\vspace{.35em}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.22em}
+\linespread{.94}
+\raggedbottom
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlist[enumerate]{label=\arabic*、,leftmargin=2em,labelsep=0em,
+  align=left,labelwidth=1.88em,itemsep=.23em,topsep=.18em,parsep=.24em}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\zihao{5} 离散数学 II（模拟）}
+\fancyhead[R]{\zihao{5} \Form{} 卷参考答案}
+\fancyfoot[R]{\zihao{5}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\tikzset{ansvertex/.style={circle,draw,fill=white,inner sep=1pt,minimum size=5mm}}
+\newcommand{\Tree}[1]{%
+  \par\nopagebreak\smallskip\centering
+  \begin{tikzpicture}[x=1.04cm,y=.65cm,line width=.55pt,every node/.style={font=\footnotesize}]
+  \foreach \i/\x/\y in {0/0/0,1/1/1,2/1/-1,3/3/1,4/3/-1,5/4/0}
+    \node[ansvertex] (v\i) at (\x,\y) {$v_{\i}$};
+  \foreach \u/\v/\w in {#1}
+    \draw (v\u)--node[fill=white,inner sep=1pt] {\w} (v\v);
+  \end{tikzpicture}\par}
+\begin{document}
+{\centering\fontsize{20}{25}\selectfont\bfseries \Form{} 卷参考答案\par}
+\vspace{.36em}
+
+\Part{一、单项选择题}{20}
+\begin{enumerate}
+\item \Ans{C}$\{\varnothing,\{a\}\}=2^{\{a\}}$。
+\item \Ans{B}$A\cup(B\setminus A)=A\cup B$，再去掉 $B$ 即得 $A\setminus B$。
+\item \Ans{D}由 $d=2c$，且 $c,d\in S$，等价类为 $\{(1,2),(2,4),(3,6)\}$。
+\item \Ans{A}$(1,3)$ 严格小于 $(2,3)$，它与 $(1,2)$ 互不可比，二者均为极小元。
+\item \Ans{C}已有 $D(f)\subseteq D(g)$，补充条件使定义域相等。每个自变量在 $g$ 中只有一个像，因此 $f=g$。
+\item \Ans{C}$2^{A}$ 有 $4$ 个元素，函数共有 $3^4=81$ 个。
+\item \Ans{D}有限群的子群阶须整除群阶，而 $4\nmid 6$。
+\item \Ans{B}$11$ 为素数。其余三个模数均为合数，剩余类环均有非零零因子。
+\item \Ans{B}$K_{2,4}$ 的两点部中顶点度为 $4$，四点部中顶点度为 $2$。
+\item \Ans{C}八个顶点的度均为 $3$，每条新边至多消除两个奇度顶点。连接立方体四对体对角线的端点，恰添加 $4$ 条互不共端点的新边，所得图全为偶度且连通。
+\end{enumerate}
+
+\Part{二、填空题}{20}
+\begin{enumerate}
+\item $(\sqrt2,+\infty)$。平方化简 $|x-2|<|x+3|$ 得 $x>-1/2$，再与 $x^2>2$ 的解集取交。
+\item $\{\{a,b\}\}$。幂集的四个元素里仅 $\{a,b\}$ 未被两个单元素集合的幂集包含。
+\item $\{(p,r),(q,q),(r,r)\}$。$q,r$ 互达，$p$ 可达 $q,r$，三者均不可沿正长度路到达 $p$。
+\item $4$。最长链可取 $1\mid2\mid6\mid12$，其中 $2$ 与 $3$ 不能同在一条链中。
+\item 是，是。$1-(a*b)=(1-a)(1-b)\ne0$，且 $0*a=a*0=a$。
+\item $5$。$\ord(a^4)=10/\gcd(10,4)=5$。
+\item $\min\{10,t+8\}$。去掉 $v_2v_4$ 后，用 Dijkstra 算法求得从 $v_0$ 到 $v_2,v_4,v_5$ 的距离为 $3,11,10$，而 $v_4$ 到 $v_5$ 的距离为 $5$。不走该边可得 $10$，从 $v_2$ 走向 $v_4$ 可得 $t+8$，反向经过时至少为 $11+t$。
+\item 是。例如 $a-b-c-d-f-e-a$ 为哈密顿圈。
+\item 不同构。$G_1$ 的顶点 $1$ 度为 $4$，而 $G_2$ 的最大度数为 $3$。
+\item 按 Kruskal 算法取边 $v_3v_4,v_1v_2,v_0v_2,v_1v_3,v_4v_5$，总权重为 $14$。
+{\Tree{3/4/1,1/2/2,0/2/3,1/3/4,4/5/4}}
+\end{enumerate}
+
+\newpage
+\Part{三、判断题}{20}
+\begin{enumerate}
+\item \Ans{F}在含幺半群 $(\Z,+)$ 中，正整数集合 $\Z_{>0}$ 对加法封闭，因而是子半群。若它有加法幺元 $e$，则 $e+1=1$，得到 $e=0$，与 $e>0$ 矛盾。
+\item \Ans{T}一个有序对若同时属于 $R_1,R_2$，其逆序对也同时属于 $R_1,R_2$。
+\item \Ans{F}按从左向右复合，取 $R_1=\{(a,b),(c,d)\}$、$R_2=\{(b,c),(d,e)\}$，其中 $a,b,c,d,e$ 互异。两者均传递，但复合为 $\{(a,c),(c,e)\}$，缺少 $(a,e)$。
+\item \Ans{F}取 $X=\{0\}$、$Y=Z=\{0,1\}$，$f$ 为包含映射，$g$ 为恒等映射。复合的像只有 $0$。
+\item \Ans{T}取加法生成元 $r$。对任意 $x=mr$、$y=nr$，其中 $m,n\in\Z$，由分配律得 $x\otimes y=mn(r\otimes r)=y\otimes x$。所以乘法满足交换律。
+\item \Ans{T}$a^2=a$ 两边左乘 $a^{-1}$ 即得 $a=e$。
+\item \Ans{T}对任意 $z\in Z$，先取 $g(y)=z$，再取 $f(x)=y$。
+\item \Ans{F}在加法群 $ N_6$ 中，$H_1=\{[0],[3]\}$、$H_2=\{[0],[2],[4]\}$ 都是子群。$[3],[2]$ 属于并集，而 $[3]+[2]=[5]$ 不属于并集，故并集对加法不封闭。
+\item \Ans{F}握手图中奇度顶点的个数必为偶数。
+\item \Ans{F}矩形网格的八个奇度点为 $b,c,d,f,j,l,m,n$。补上的四条边 $bd,ln,cf,mj$ 恰使这八点各增加 $1$ 度，故题图所有顶点都是偶度。
+\end{enumerate}
+
+\Part{四、群上的等价关系}{12}
+\begin{enumerate}
+\item 交换律给出 $x*a=a^{-1}*y$ 当且仅当 $y=x*a^2$。令 $K=\{a^2:a\in S\}$，它是平方同态在子群 $S$ 上的像，所以是子群。于是 $xRy$ 当且仅当 $x^{-1}y\in K$。由 $e\in K$、$K$ 对取逆及乘法封闭，分别得到自反性、对称性、传递性。
+\item 在加法群中，$K=\{2a:a\in S\}=\{[0],[2],[4]\}$。等价类为 $K$ 与 $[1]+K$，即 $\{[0],[2],[4]\}$ 和 $\{[1],[3],[5]\}$。
+\end{enumerate}
+
+\newpage
+\Part{五、子环的交}{12}
+\begin{enumerate}
+\item $0$ 属于 $S_1$ 和 $S_2$。若 $x,y\in S_1\cap S_2$，则 $x-y$ 和 $xy$ 都分别属于 $S_1$ 与 $S_2$，因而在交集中。由子环判别法知 $S_1\cap S_2$ 是子环。
+\item 因为 $2$ 和 $3$ 均整除 $24$，两集合分别对应偶数剩余类与 $3$ 的倍数剩余类。交集对应 $6$ 的倍数，故 $S=\{[0],[6],[12],[18]\}$。
+\item 有零因子。例如 $[12]\ne[0]$，但 $[12]^2=[144]=[0]$。
+\end{enumerate}
+
+\Part{六、简单无向图}{16}
+\begin{enumerate}
+\item \Ans{无法实现。}两个度为 $5$ 的顶点与其余每个顶点相连。度为 $4$ 的顶点还需连接三个度为 $2$ 的顶点中的两个，导致这两个顶点的度至少为 $3$。
+\item \Ans{至多 $8$ 条边，达到上界时没有哈密顿圈。}两部之间最多有 $2\cdot4$ 条边。哈密顿圈需在两部之间交替经过全部顶点，这要求两部大小相等。
+\item \Ans{$12$ 条边，至少添加 $1$ 条。}两分支均为树，共有 $(5-1)+(9-1)=12$ 条边。在两分支间加入一条边，所得图连通且仍无圈。
+\item 将外三角形的顶点依次记为 $a,b,c$，内三角形对应顶点记为 $a',b',c'$。
+
+\textbf{欧拉图，否。}每个顶点的度都为 $3$。
+
+\textbf{哈密顿图，是。}可取 $a-b-c-c'-b'-a'-a$。
+
+\textbf{二分图，否。}图含三角形。
+
+\textbf{平面图，是。}题图给出了无交叉的嵌入。
+\end{enumerate}
+
+\end{document}

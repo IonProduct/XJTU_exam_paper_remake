@@ -1,0 +1,64 @@
+% 完整三页示例，来自用户提供的 2023-2024 离散数学试卷。
+\ExamSection{一、填空题（每小题 3 分，共计 30 分）}
+\begin{questions}[14.5bp]
+\item 若 $A$ 为非空集合且 $|2^A|=32$，则 $|A|=\Blank$。
+\item 全集 $X=\{1,2,3,4,5\}$ 且 $A$ 与 $B$ 为 $X$ 的两个子集，已知环积 $A\otimes B=\{1,3,5\}$，则 $A\oplus B=\Blank$。
+\item 设 $A$ 与 $B$ 为集合 $X$ 的两个子集，$\varphi_A(x)$ 及 $\varphi_B(x)$ 分别为 $A$ 与 $B$ 的特征函数，则集合 $A\cap B$ 的特征函数为\Blank。
+\item 设有穷集 $A$ 的基数为 $m$，则 $A$ 上共有\Blank 个二元关系。
+\item 若 $R$ 为非空集合上的幺关系，则 $R$ 满足二元关系五个基本性质（自反性、反自反性、对称性、反对称性、传递性）中的\Blank 性质。
+\item $\mathbb{Z}$ 为整数集，$R$ 为 $\mathbb{Z}$ 上的小于等于关系，则 $(\mathbb{Z},R)$ 为全序集。设 $m$ 为任意整数，则全序集 $(\mathbb{Z},R)$ 中 $m$ 的直接后继为\Blank。
+\item 若 $A$、$B$ 和 $C$ 均为可数集，则 $|A\cup B\cup C|=\Blank$。
+\item 设 $\langle X,*\rangle$ 与 $\langle Y,\circ\rangle$ 为两个代数系统，$*$ 与 $\circ$ 分别为 $X$ 和 $Y$ 上的二元运算。$h$ 为从 $\langle X,*\rangle$ 到 $\langle Y,\circ\rangle$ 的满同态函数。若 $x$（$x\in X$）关于 $*$ 有逆元 $x^{-1}$，则 $h(x)$ 关于 $\circ$ 的逆元为\Blank。
+\item 设 $G$ 为包含有 $m$ 条有向边的有向图，则 $G$ 中所有结点的入度之和为\Blank。
+\end{questions}
+\newpage
+\begin{questions}\setcounter{enumi}{9}
+\item 下图 $G$ 为简单无向图，画出 $G$ 的补图。
+\end{questions}
+\vspace{17bp}
+\ExamFigure{105bp}{figures/complement.pdf}
+\vspace{15bp}
+\ExamSection{二、简答题（每小题 6 分，共计 36 分）}
+\begin{questions}
+\item 利用成员表法证明 $(A\oplus B)\oplus C=(C\oplus B)\oplus A$。
+\item 设 $A$ 与 $B$ 为两个非空集合，$R_1$ 及 $R_2$ 为从 $A$ 到 $B$ 的两个二元关系（$R_1\subseteq A\times B$，$R_2\subseteq A\times B$）。若用 $\Re(R)$ 表示 $R$ 的后域，请判断 $\Re(R_1\cap R_2)=\Re(R_1)\cap\Re(R_2)$ 是否一定成立？若是请证明，若不是请给出反例。
+\item 设 $A=\{a,b,c,d\}$，$\Pi=\{\{a,b\},\{c\},\{d\}\}$ 为 $A$ 的一个划分，问
+\begin{subquestions}
+\item 请写出由 $\Pi$ 所产生的 $A$ 上等价关系 $R_\Pi$ 的具体形式（列为二元组集合）。
+\item 请列出 $A$ 上等价关系 $R_\Pi$ 的关系矩阵。
+\item 请画出二元关系 $R_\Pi$ 的图形表示。
+\end{subquestions}
+\item 证明正实数集 $\mathbb{R}^+$ 与实数开区间 $(0,1)$ 等势。
+\item 设 $\langle X,*\rangle$ 为代数系统，其中 $*$ 是 $X$ 上的二元运算，证明若关于 $*$ 有幺元则幺元唯一。
+\item 列出如下简单有向图中所有的强连通支、单向连通支及弱连通支。
+\end{questions}
+\vspace{30bp}
+\ExamFigure{265bp}{figures/directed.pdf}
+\newpage
+\fontsize{12.6bp}{25.2bp}\selectfont
+\MajorQuestion{三}{8}设 $A=\{1,2,4,6,8,12\}$，$\preccurlyeq$ 为 $A$ 上的\textbf{倍数关系}（$a\preccurlyeq b\Leftrightarrow b\mid a$），则 $\langle A,\preccurlyeq\rangle$ 为半序集。
+（1）画出半序集 $\langle A,\preccurlyeq\rangle$ 的 Hasse 图。
+（2）在半序集 $\langle A,\preccurlyeq\rangle$ 中，找出 $B=\{2,6\}$ 的极大元素、极小元素、最大元素、最小元素、上界、下界、上确界及下确界。
+（3）半序集 $\langle A,\preccurlyeq\rangle$ 是否为全序集？请给出原因。
+
+\MajorQuestion{四}{7}若 $X=\{1,i,-1,-i\}$，其中 $i$ 为虚数单位。$\times$ 为复数乘法，问
+\begin{subquestions}
+\item $\langle X,\times\rangle$ 是否为代数系统？若是请说明原因。
+\item 已知 $\langle X,\times\rangle$ 为群，$\langle X,\times\rangle$ 是否为循环群？若是请证明并找出所有生成元。
+\item 找出 $\langle X,\times\rangle$ 的所有子群，并求取由每个子群所产生的 $X$ 的左陪集划分及右陪集划分。
+\end{subquestions}
+\vspace{3.5bp}
+\MajorQuestion{五}{10}$\mathbb{Q}$ 表示有理数集，$+$ 为加法，$\times$ 为乘法。请证明 $\langle\mathbb{Q},+,\times\rangle$ 为\\
+域。
+
+\MajorQuestion{六}{9}带权图如下图 (a) 所示。问
+\begin{subquestions}
+\item 请寻找图 (a) 中从 $a$ 到 $g$ 的最短路径长及所有最短路径。
+\item 图 (a) 忽略权重后变为下图 (b)。图 (b) 是否为 Euler 图？若是请找出一个 Euler 圈，若不是请说明原因。
+\item 图 (b) 中是否有起点与终点不同的 Euler 路？若是请找出一条 Euler 路，若不是请说明原因。
+\item 图 (b) 是否为 Hamilton 图？若是请找出一个 Hamilton 圈，若不是请说明\\
+原因。
+\item 已知图 (b) 中有 Hamilton 路，请找出一条 Hamilton 路。
+\end{subquestions}
+\vspace{5bp}
+\ExamFigure{440bp}{figures/weighted.pdf}
