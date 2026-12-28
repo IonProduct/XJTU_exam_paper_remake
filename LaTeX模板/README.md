@@ -1,4 +1,4 @@
-> 字体单独分发。请将 XJTU_Fonts.zip 解压到 template/，使两个 OTF 文件位于 template/fonts/ 下。
+> 字体单独分发。请将 XJTU_Fonts.zip 解压到 LaTeX模板/，使两个 OTF 文件位于 LaTeX模板/fonts/ 下。
 
 # 西交试卷模板：按 2023—2024 离散数学参考卷重制
 
