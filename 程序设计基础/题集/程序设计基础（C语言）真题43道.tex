@@ -55,7 +55,7 @@
 \setlength{\parindent}{2em}
 \setlength{\parskip}{9pt}
 \setlength{\emergencystretch}{3em}
-\noindent\hspace*{2em}目前各种学辅群中《程序设计基础》的试题种类繁多，涉及{\bfseries 计算机、自动化、微电子等多个专业}，散布在不同文件里，并且回忆版的题目也往往缺乏系统化的解析。编者在复习（其实是突击）C语言的过程中从各个群聊搜集了大量资料并做了简要整理，考试结束后利用空闲时间补充了2026年的三套最新回忆版试题（其中自动化的是由编者回忆整理的，本版中部分表述做了修正），对现有的{\bfseries 总共43道试题}做了更系统的整理和排版，并{\bfseries 利用AI补充了参考思路和代码}。虽然所有题目和题解均经过人工阅读审核，保证完整展示原题意，起到小白也能看懂的学习效果，但{\bfseries 限于编者水平有限，难免有疏漏和错误，希望大家谅解}。\par
+\noindent\hspace*{2em}目前各种学辅群中《程序设计基础》的试题种类繁多，涉及{\bfseries 计算机、自动化、微电子等多个专业}，散布在不同文件里，并且回忆版的题目也往往缺乏系统化的解析。编者在复习（其实是突击）C语言的过程中从各个群聊搜集了大量资料并做了简要整理，考试结束后利用空闲时间补充了2026年的三套最新回忆版试题（其中自动化的是由编者回忆整理的，本版中部分表述做了修正），对现有的{\bfseries 总共43道试题}做了更系统的整理和排版，并{\bfseries 利用AI补充了参考思路和代码}。另外，考虑到浮点误差的问题，编者给部分题目补充了一些原题中没有提到的数据限制。虽然所有题目和题解均经过人工阅读审核，保证完整展示原题意，起到小白也能看懂的学习效果，但{\bfseries 限于编者水平有限，难免有疏漏和错误，希望大家谅解}。\par
 本文档的tex源码已同步上传到Github仓库\href{https://github.com/IonProduct/XJTU_exam_paper_remake}{\textcolor{kw}{\texttt{XJTU\_exam\_paper\_remake}}}，并附带一个本地测评工具\texttt{native\_test.py}，由AI生成样例，用于检查程序是否符合要求。{\bfseries 如果有问题欢迎反馈，可以提交issue或在学粉群中@离子积}。\par
 感谢所有无偿提供回忆版试题的同学和参与资料撰写的学辅工作人员们，正是他们的开源和奉献精神使得现有的资料不断增加，为大家的复习提供助力。\par
 \begingroup
@@ -90,7 +90,7 @@
 \entry{06}{寻找局部极大值}
 \entry{07}{回文数统计}
 \entry{08}{输出闰年年份}
-\entry{09}{矩阵对角线求和}
+\entry{09}{矩阵旋转与对角线求和}
 \entry{10}{偶数列中的闰年}
 \entry{11}{字符分类与替换}
 \entry{12}{行列最小值中的最大值}
@@ -100,7 +100,7 @@
 \entry{16}{用级数计算双曲余弦}
 \entry{17}{数字方阵：从外到内递增}
 \entry{18}{回型方阵：从内到外递增}
-\entry{19}{矩阵旋转与对角线求和}
+\entry{19}{矩阵对角线求和}
 \entry{20}{匹配最接近的字符}
 \entry{21}{数组保序去重}
 \entry{22}{十进制转十六进制}
@@ -148,7 +148,7 @@
 \par
 \end{exercise}\par\vspace{25pt}
 \begin{exercise}\problem{q}{a}{02}{等距采样求和}{2025 年计算机}
-{\fontsize{11.6}{19}\selectfont 输入闭区间 $[l,r]$（$l<r$）的两个整数端点，将区间九等分。计算函数 $f(x) = x^2-3x+2$ 在这 10 个点（含两端点）处的函数值之和，结果保留四位小数。\par}
+{\fontsize{11.6}{19}\selectfont 输入两个整数 $l$ 和 $r$（$-100\leq l<r\leq 100$）。将闭区间 $[l,r]$ 九等分。计算函数 $f(x) = x^2-3x+2$ 在这 10 个点（含两端点）处的函数值之和，结果保留四位小数。\par}
 \vspace{10pt}\par\noindent\begin{minipage}[t]{.48\linewidth}
 {\bfseries\fontsize{11}{16}\selectfont 样例输入}\par\vspace{3pt}\hrule height .45pt\vspace{5pt}\ttfamily\fontsize{10.1}{13.2}\selectfont\offinterlineskip
 \linecode{0\ 9}
@@ -160,7 +160,7 @@
 \par
 \end{exercise}\par\vspace{25pt}
 \begin{exercise}\problem{q}{a}{03}{等距采样求积}{2025 年计算机}
-{\fontsize{11.6}{19}\selectfont 输入两个整数 $l$ 和 $r$（$-100\leq l<r\leq 100$）。将闭区间 $[l,r]$ 四等分，求函数 $f(x) = x^2-x+1$ 在五个点（含两端点）处的函数值之积，结果保留四位小数。\par}
+{\fontsize{11.6}{19}\selectfont 输入两个整数 $l$ 和 $r$（$-10\leq l<r\leq 10$）。将闭区间 $[l,r]$ 四等分，求函数 $f(x) = x^2-x+1$ 在五个点（含两端点）处的函数值之积，结果保留四位小数。\par}
 \vspace{10pt}\par\noindent\begin{minipage}[t]{.48\linewidth}
 {\bfseries\fontsize{11}{16}\selectfont 样例输入}\par\vspace{3pt}\hrule height .45pt\vspace{5pt}\ttfamily\fontsize{10.1}{13.2}\selectfont\offinterlineskip
 \linecode{0\ 4}
@@ -185,7 +185,7 @@
 \par
 \end{exercise}\par\vspace{25pt}
 \begin{exercise}\problem{q}{a}{05}{用指针求五数之和}{不明确}
-{\fontsize{11.6}{19}\selectfont 将输入的五个整数存入数组。编写函数 {\ttfamily\color{ink}sum}，通过指针 {\ttfamily\color{ink}p} 访问数组的前 $n$ 个元素并返回它们的和。主函数调用该函数并输出结果。\par}
+{\fontsize{11.6}{19}\selectfont 编写函数，输入五个整数，利用函数计算五个数的和。\par}
 \vspace{6pt}{\bfseries 函数原型}\par
 \sourcebox{13pt}{%
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{sum}(\textcolor{kw}{int}\ *p,\ \textcolor{kw}{int}\ n);}%
@@ -265,23 +265,21 @@
 \hbox to\linewidth{\hfil}\end{minipage}%
 \par
 \end{exercise}\par\vspace{25pt}
-\begin{exercise}\problem{q}{a}{09}{矩阵对角线求和}{2025 年微电子}
-{\fontsize{11.6}{19}\selectfont 逐行输入一个 $3\times 3$ 整数矩阵。编写两个函数，分别计算主对角线和副对角线的元素之和。在同一行按上述顺序输出两个结果，用空格分隔。中心元素在两个结果中各计一次。\par}
-\vspace{6pt}{\bfseries 函数原型}\par
-\sourcebox{13pt}{%
-\linecode{\textcolor{kw}{int}\ \textcolor{fn}{diagonalSum}(\textcolor{kw}{int}\ matrix[\textcolor{num}{3}][\textcolor{num}{3}]);}%
-\linecode{\textcolor{kw}{int}\ \textcolor{fn}{AntidiagonalSum}(\textcolor{kw}{int}\ matrix[\textcolor{num}{3}][\textcolor{num}{3}]);}%
-}\par
-
+\begin{exercise}\problem{q}{a}{09}{矩阵旋转与对角线求和}{2026 年自动化}
+{\fontsize{11.6}{19}\selectfont 第一行输入一个大于 2 的整数 $n$，接下来输入 $n$ 行，每行 $n$ 个整数，组成 $n\times n$ 矩阵。输出顺时针旋转 $90^\circ$ 后的矩阵，再换行输出主、副对角线上所有元素之和。\par 注意：若 $n$ 为奇数，中心元素只计算一次。\par}
 \vspace{10pt}\par\noindent\begin{minipage}[t]{.48\linewidth}
 {\bfseries\fontsize{11}{16}\selectfont 样例输入}\par\vspace{3pt}\hrule height .45pt\vspace{5pt}\ttfamily\fontsize{10.1}{13.2}\selectfont\offinterlineskip
+\linecode{3}
 \linecode{1\ 2\ 3}
-\linecode{6\ 5\ 4}
-\linecode{9\ 8\ 7}
+\linecode{4\ 5\ 6}
+\linecode{7\ 8\ 9}
 \hbox to\linewidth{\hfil}\end{minipage}%
 \hfill\begin{minipage}[t]{.48\linewidth}
 {\bfseries\fontsize{11}{16}\selectfont 样例输出}\par\vspace{3pt}\hrule height .45pt\vspace{5pt}\ttfamily\fontsize{10.1}{13.2}\selectfont\offinterlineskip
-\linecode{13\ 17}
+\linecode{7\ 4\ 1}
+\linecode{8\ 5\ 2}
+\linecode{9\ 6\ 3}
+\linecode{25}
 \hbox to\linewidth{\hfil}\end{minipage}%
 \par
 \end{exercise}\par\vspace{25pt}
@@ -372,7 +370,7 @@
 \par
 \end{exercise}\par\vspace{25pt}
 \begin{exercise}\problem{q}{a}{16}{用级数计算双曲余弦}{2024 年计算机}
-{\fontsize{11.6}{19}\selectfont 输入实数 $x$，利用级数 $1+\frac{x^2}{2!}+\frac{x^4}{4!}+\cdots$ 计算双曲余弦 $\cosh x$ 的近似值。当某一项首次小于 $10^{-6}$ 时停止累加，结果不包含该项。输出结果，保留五位小数。\par}
+{\fontsize{11.6}{19}\selectfont 输入实数 $x$（$-10\leq x\leq 10$，至多三位小数）。利用级数 $1+\frac{x^2}{2!}+\frac{x^4}{4!}+\cdots$ 计算双曲余弦 $\cosh x$ 的近似值。当某一项首次小于 $10^{-6}$ 时停止累加，结果不包含该项。输出结果，保留五位小数。\par}
 \vspace{10pt}\par\noindent\begin{minipage}[t]{.48\linewidth}
 {\bfseries\fontsize{11}{16}\selectfont 样例输入}\par\vspace{3pt}\hrule height .45pt\vspace{5pt}\ttfamily\fontsize{10.1}{13.2}\selectfont\offinterlineskip
 \linecode{1}
@@ -411,21 +409,23 @@
 \hbox to\linewidth{\hfil}\end{minipage}%
 \par
 \end{exercise}\par\vspace{25pt}
-\begin{exercise}\problem{q}{a}{19}{矩阵旋转与对角线求和}{2026 年自动化}
-{\fontsize{11.6}{19}\selectfont 第一行输入一个大于 2 的整数 $n$，接下来输入 $n$ 行，每行 $n$ 个整数，组成 $n\times n$ 矩阵。输出顺时针旋转 $90^\circ$ 后的矩阵，再换行输出主、副对角线上所有元素之和。\par 注意：若 $n$ 为奇数，中心元素只计算一次。\par}
+\begin{exercise}\problem{q}{a}{19}{矩阵对角线求和}{2025 年微电子}
+{\fontsize{11.6}{19}\selectfont 逐行输入一个 $3\times 3$ 整数矩阵。编写两个函数，分别计算主对角线和副对角线的元素之和。在同一行按上述顺序输出两个结果，用空格分隔。中心元素在两个结果中各计一次。\par}
+\vspace{6pt}{\bfseries 函数原型}\par
+\sourcebox{13pt}{%
+\linecode{\textcolor{kw}{int}\ \textcolor{fn}{diagonalSum}(\textcolor{kw}{int}\ matrix[\textcolor{num}{3}][\textcolor{num}{3}]);}%
+\linecode{\textcolor{kw}{int}\ \textcolor{fn}{AntidiagonalSum}(\textcolor{kw}{int}\ matrix[\textcolor{num}{3}][\textcolor{num}{3}]);}%
+}\par
+
 \vspace{10pt}\par\noindent\begin{minipage}[t]{.48\linewidth}
 {\bfseries\fontsize{11}{16}\selectfont 样例输入}\par\vspace{3pt}\hrule height .45pt\vspace{5pt}\ttfamily\fontsize{10.1}{13.2}\selectfont\offinterlineskip
-\linecode{3}
 \linecode{1\ 2\ 3}
-\linecode{4\ 5\ 6}
-\linecode{7\ 8\ 9}
+\linecode{6\ 5\ 4}
+\linecode{9\ 8\ 7}
 \hbox to\linewidth{\hfil}\end{minipage}%
 \hfill\begin{minipage}[t]{.48\linewidth}
 {\bfseries\fontsize{11}{16}\selectfont 样例输出}\par\vspace{3pt}\hrule height .45pt\vspace{5pt}\ttfamily\fontsize{10.1}{13.2}\selectfont\offinterlineskip
-\linecode{7\ 4\ 1}
-\linecode{8\ 5\ 2}
-\linecode{9\ 6\ 3}
-\linecode{25}
+\linecode{13\ 17}
 \hbox to\linewidth{\hfil}\end{minipage}%
 \par
 \end{exercise}\par\vspace{25pt}
@@ -654,7 +654,7 @@
 \par
 \end{exercise}\par\vspace{25pt}
 \begin{exercise}\problem{q}{a}{30}{含控制标记的字符串读取与处理}{2026 年自动化}
-{\fontsize{11.6}{19}\selectfont 输入一行字符串。编写函数 {\ttfamily\color{ink}process\_text}，从左向右扫描 {\ttfamily\color{ink}text} 并将字符复制到 {\ttfamily\color{ink}output}。遇到 {\ttfamily\color{ink}[CLEAR]} 时清空已保存的内容并继续从标记后读取，遇到 {\ttfamily\color{ink}[STOP]} 时立即停止。两个标记均区分大小写，且不写入结果，其余字符（含空格）原样保留。主函数调用该函数并输出结果。\par}
+{\fontsize{11.6}{19}\selectfont 输入一行长度不超过 1023 字节的字符串（不含换行符）。编写函数 {\ttfamily\color{ink}process\_text}，从左向右扫描 {\ttfamily\color{ink}text} 并将字符复制到 {\ttfamily\color{ink}output}。遇到 {\ttfamily\color{ink}[CLEAR]} 时清空已保存的内容并继续从标记后读取，遇到 {\ttfamily\color{ink}[STOP]} 时立即停止。两个标记均区分大小写，且不写入结果，其余字符（含空格）原样保留。主函数调用该函数并输出结果。\par}
 \vspace{6pt}{\bfseries 函数原型}\par
 \sourcebox{13pt}{%
 \linecode{\textcolor{kw}{void}\ \textcolor{fn}{process\_text}(\textcolor{kw}{char}\ *text,\ \textcolor{kw}{char}\ *output);}%
@@ -722,7 +722,7 @@
 \par
 \end{exercise}\par\vspace{25pt}
 \begin{exercise}\problem{q}{a}{34}{农副产品销售额排序}{不明确}
-{\fontsize{11.6}{19}\selectfont 定义结构体 {\ttfamily\color{ink}struct\ fruitinfo}，保存产品编号、名称（最多 20 个英文字母）、销量和单价。输入六种产品的信息。用 {\ttfamily\color{ink}set} 读入一条记录，用 {\ttfamily\color{ink}sortfruit} 按销售额（销量乘以单价）升序排序，再用 {\ttfamily\color{ink}print} 逐条输出。销售额相同时保留输入顺序。每行按编号、名称、销量、单价的顺序输出四个字段，销量和单价保留两位小数。\par}
+{\fontsize{11.6}{19}\selectfont 定义结构体 {\ttfamily\color{ink}struct\ fruitinfo}，保存产品编号、名称（最多 20 个英文字母）、销量和单价。输入六种产品的信息，销量为整数，单价以元为单位，至多有两位小数。用 {\ttfamily\color{ink}set} 读入一条记录，用 {\ttfamily\color{ink}sortfruit} 按销售额（销量乘以单价）升序排序，再用 {\ttfamily\color{ink}print} 逐条输出。销售额相同时保留输入顺序。每行按编号、名称、销量、单价的顺序输出四个字段，销量和单价保留两位小数。\par}
 \vspace{6pt}{\bfseries 参考原型}\par
 \sourcebox{13pt}{%
 \linecode{\textcolor{kw}{void}\ \textcolor{fn}{set}(\textcolor{kw}{struct}\ fruitinfo\ *t);}%
@@ -751,7 +751,7 @@
 \par
 \end{exercise}\par\vspace{25pt}
 \begin{exercise}\problem{q}{a}{35}{显卡测试成绩排序}{2025 年计算机}
-{\fontsize{11.6}{19}\selectfont 定义结构体类型 {\ttfamily\color{ink}GPU}。输入显卡数量 $n$，再依次输入每张显卡的编号、型号（不含空格，最多 29 字节）、显存和三项测试成绩。用 {\ttfamily\color{ink}input} 读入数据，用 {\ttfamily\color{ink}process} 计算平均分并按平均分降序排序，平均分相同时显存较大的排在前面，仍相同时保留输入顺序。用 {\ttfamily\color{ink}output} 逐行输出编号、型号和平均分，平均分保留两位小数。\par}
+{\fontsize{11.6}{19}\selectfont 定义结构体类型 {\ttfamily\color{ink}GPU}。输入显卡数量 $n$，再依次输入每张显卡的编号、型号（不含空格，最多 29 字节）、显存和三项测试成绩。三项成绩均为整数。用 {\ttfamily\color{ink}input} 读入数据，用 {\ttfamily\color{ink}process} 计算平均分并按平均分降序排序，平均分相同时显存较大的排在前面，仍相同时保留输入顺序。用 {\ttfamily\color{ink}output} 逐行输出编号、型号和平均分，平均分保留两位小数。\par}
 \vspace{6pt}{\bfseries 参考原型}\par
 \sourcebox{13pt}{%
 \linecode{\textcolor{kw}{void}\ \textcolor{fn}{input}(GPU\ g[],\ \textcolor{kw}{int}\ n);}%
@@ -773,7 +773,7 @@
 \par
 \end{exercise}\par\vspace{25pt}
 \begin{exercise}\problem{q}{a}{36}{大语言模型加权排名}{2025 年计算机}
-{\fontsize{11.6}{19}\selectfont 定义结构体类型 {\ttfamily\color{ink}LLM}。输入模型数 $n$（$1\leq n\leq 1000$），再逐行输入模型名称（不含空格，最多 50 字节）及语言、代码、速度、情感四项得分，每项为 0 至 100 分。四项权重依次为 30\%、25\%、25\%、20\%。按总分降序排列，同分时按名称的字典序升序排列。每行依次输出从 1 开始的连续名次、名称和总分，总分保留两位小数。分别用下列函数完成输入、计算、排序和输出。\par}
+{\fontsize{11.6}{19}\selectfont 定义结构体类型 {\ttfamily\color{ink}LLM}。输入模型数 $n$（$1\leq n\leq 1000$），再逐行输入模型名称（不含空格，最多 50 字节）及语言、代码、速度、情感四项得分，每项得分均为 0 至 100 之间的整数。四项权重依次为 30\%、25\%、25\%、20\%。按总分降序排列，同分时按名称的字典序升序排列。每行依次输出从 1 开始的连续名次、名称和总分，总分保留两位小数。分别用下列函数完成输入、计算、排序和输出。\par}
 \vspace{6pt}{\bfseries 参考原型}\par
 \sourcebox{13pt}{%
 \linecode{\textcolor{kw}{void}\ \textcolor{fn}{inputLLMs}(LLM\ llms[],\ \textcolor{kw}{int}\ n);}%
@@ -835,7 +835,7 @@
 \par
 \end{exercise}\par\vspace{25pt}
 \begin{exercise}\problem{q}{a}{38}{运动会班级排名}{2026 年微电子}
-{\fontsize{11.6}{19}\selectfont 定义结构体 {\ttfamily\color{ink}ClassScore}，依次含 {\ttfamily\color{ink}int\ cid}、{\ttfamily\color{ink}char\ name[20]}、{\ttfamily\color{ink}float\ track}、{\ttfamily\color{ink}float\ field}、{\ttfamily\color{ink}float\ total}。输入 6 行，每行依次给出班级编号、班名、径赛成绩和田赛成绩。总成绩为两项成绩的平均值。按总成绩降序、田赛成绩降序、编号升序排列。每行按成员顺序输出一个班，成绩保留两位小数。仅首行末尾加一个空格和 {\ttfamily\color{ink}*CHAMPION*}。\par}
+{\fontsize{11.6}{19}\selectfont 定义结构体 {\ttfamily\color{ink}ClassScore}，依次含 {\ttfamily\color{ink}int\ cid}、{\ttfamily\color{ink}char\ name[20]}、{\ttfamily\color{ink}float\ track}、{\ttfamily\color{ink}float\ field}、{\ttfamily\color{ink}float\ total}。输入 6 行，每行依次给出班级编号、班名、径赛成绩和田赛成绩。两项成绩均为 0 至 100 之间的整数。总成绩为两项成绩的平均值。按总成绩降序、田赛成绩降序、编号升序排列。每行按成员顺序输出一个班，成绩保留两位小数。仅首行末尾加一个空格和 {\ttfamily\color{ink}*CHAMPION*}。\par}
 \vspace{10pt}\par\noindent\begin{minipage}[t]{.48\linewidth}
 {\bfseries\fontsize{11}{16}\selectfont 样例输入}\par\vspace{3pt}\hrule height .45pt\vspace{5pt}\ttfamily\fontsize{10.1}{13.2}\selectfont\offinterlineskip
 \linecode{101\ Alpha\ 35\ 35}
@@ -882,7 +882,7 @@
 \par
 \end{exercise}\par\vspace{25pt}
 \begin{exercise}\problem{q}{a}{40}{学生综合成绩排序与标记}{2026 年自动化}
-{\fontsize{11.6}{19}\selectfont 定义结构体 {\ttfamily\color{ink}Student}，依次含 {\ttfamily\color{ink}int\ id}、{\ttfamily\color{ink}char\ name[20]}、{\ttfamily\color{ink}float\ practice}、{\ttfamily\color{ink}float\ theory}、{\ttfamily\color{ink}float\ total}。输入 5 行，每行依次给出学号、姓名、实践成绩和理论成绩。综合成绩为实践的 60\% 加理论的 40\%。按综合成绩降序、实践成绩降序、学号升序排列。每行按成员顺序输出，成绩保留两位小数。仅在排序后的首行末尾加一个空格和 {\ttfamily\color{ink}*TOP*}。\par}
+{\fontsize{11.6}{19}\selectfont 定义结构体 {\ttfamily\color{ink}Student}，依次含 {\ttfamily\color{ink}int\ id}、{\ttfamily\color{ink}char\ name[20]}、{\ttfamily\color{ink}float\ practice}、{\ttfamily\color{ink}float\ theory}、{\ttfamily\color{ink}float\ total}。输入 5 行，每行依次给出学号、姓名、实践成绩和理论成绩。两项成绩均为 0 至 100 之间的整数。综合成绩为实践的 60\% 加理论的 40\%。按综合成绩降序、实践成绩降序、学号升序排列。每行按成员顺序输出，成绩保留两位小数。仅在排序后的首行末尾加一个空格和 {\ttfamily\color{ink}*TOP*}。\par}
 \vspace{10pt}\par\noindent\begin{minipage}[t]{.48\linewidth}
 {\bfseries\fontsize{11}{16}\selectfont 样例输入}\par\vspace{3pt}\hrule height .45pt\vspace{5pt}\ttfamily\fontsize{10.1}{13.2}\selectfont\offinterlineskip
 \linecode{1003\ Zhang\ 80\ 100}
@@ -902,14 +902,14 @@
 \par
 \end{exercise}\par\vspace{25pt}
 \begin{exercise}\problem{q}{a}{41}{员工工资与部门最高薪}{2025 年微电子}
-{\fontsize{11.6}{19}\selectfont 输入员工人数 $n$，再逐行输入编号、姓名（不含空格，至多 6 个字符，注意中文占多字节）、部门（不含空格，至多 20 个字符，注意中文占多字节）、工资。定义 {\ttfamily\color{ink}Employee}。先输出全体平均工资（两位小数）。按部门首次出现顺序，逐行输出该部门最高薪员工的姓名、编号、部门。最后输出严格高于全体平均工资的人数。同部门最高薪并列取先录入者。\par}
+{\fontsize{11.6}{19}\selectfont 输入员工人数 $n$，再逐行输入编号、姓名（不含空格，至多 6 个字符，注意中文占多字节）、部门（不含空格，至多 20 个字符，注意中文占多字节）、工资。工资为整数。定义 {\ttfamily\color{ink}Employee}。先输出全体平均工资（两位小数）。按部门首次出现顺序，逐行输出该部门最高薪员工的姓名、编号、部门。最后输出严格高于全体平均工资的人数。同部门最高薪并列取先录入者。\par}
 \vspace{10pt}\par\noindent\begin{minipage}[t]{.48\linewidth}
 {\bfseries\fontsize{11}{16}\selectfont 样例输入}\par\vspace{3pt}\hrule height .45pt\vspace{5pt}\ttfamily\fontsize{10.1}{13.2}\selectfont\offinterlineskip
 \linecode{4}
-\linecode{1001\ {\sffamily 张三}\ {\sffamily 行政部}\ 8500.5}
+\linecode{1001\ {\sffamily 张三}\ {\sffamily 行政部}\ 8500}
 \linecode{1002\ {\sffamily 李四}\ {\sffamily 销售部}\ 7000}
 \linecode{1003\ {\sffamily 王五}\ {\sffamily 行政部}\ 8000}
-\linecode{1004\ {\sffamily 夏琴}\ {\sffamily 销售部}\ 9000.5}
+\linecode{1004\ {\sffamily 夏琴}\ {\sffamily 销售部}\ 9001}
 \hbox to\linewidth{\hfil}\end{minipage}%
 \hfill\begin{minipage}[t]{.48\linewidth}
 {\bfseries\fontsize{11}{16}\selectfont 样例输出}\par\vspace{3pt}\hrule height .45pt\vspace{5pt}\ttfamily\fontsize{10.1}{13.2}\selectfont\offinterlineskip
@@ -1007,13 +1007,12 @@
 {\sffamily\bfseries 思路}\quad 每取出一位，就更新奇偶计数和最值，无需保存全部数字。把 1234 除以 10，余数 4 是个位，整数商 123 刚好是剩下的三位。重复四次，就能从右向左取出全部数字。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 每一位都不超过 9，因此可将最小值初始化为 9。若把最小值初始化为 0，输入 1234 时就会误报 0。\par\smallskip
 }\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
 \linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ x;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ i,\ x;}%
 \linecode{\ \ \ \ \textcolor{kw}{int}\ odd\ =\ \textcolor{num}{0};}%
 \linecode{\ \ \ \ \textcolor{kw}{int}\ low\ =\ \textcolor{num}{9};}%
 \linecode{\ \ \ \ \textcolor{kw}{int}\ high\ =\ \textcolor{num}{0};}%
@@ -1038,27 +1037,25 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{02}{等距采样求和}{2025 年计算机}
+\clearpage
+\problem{a}{q}{02}{等距采样求和}{2025 年计算机}
 {\fontsize{10.8}{16.7}\selectfont
 {\sffamily\bfseries 思路}\quad 即使两个端点都是整数，步长也可能是小数。用 {\ttfamily\color{ink}9.0} 作除数，让除法按浮点数计算。九等分产生九段、十个端点。令步长 $h=(r-l)/9$，第 $i$ 个点为 $l+ih$，其中 $i=0,1,\ldots,9$。将各点的函数值相加即可。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 代入 $i=0$ 和 $i=9$ 应分别得到 $l$ 和 $r$。用整数控制循环次数，可以避免浮点误差使最后一个点漏算。\par\smallskip
 }\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
 \linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ l;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ r;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ i,\ l,\ r;}%
 \linecode{\ \ \ \ \textcolor{kw}{double}\ total\ =\ \textcolor{num}{0};}%
 \linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d\%d}\textcolor{str}{"},\ \&l,\ \&r);}%
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 九段有十个端点，首尾都参与求和。}\ */}}%
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <=\ \textcolor{num}{9};\ i++)\ \{}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 除以}\ 9.0\ {\sffamily 避免整数除法截断小数}\ */}}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{double}\ x\ =\ l\ +\ ((\textcolor{kw}{double})r\ -\ l)\ *\ i\ /\ \textcolor{num}{9.0};}%
-\linecode{\ \ \ \ \ \ \ \ total\ +=\ ((x\ *\ x)\ -\ (\textcolor{num}{3}\ *\ x))\ +\ \textcolor{num}{2};}%
+\linecode{\ \ \ \ \ \ \ \ total\ +=\ x\ *\ x\ -\ \textcolor{num}{3}\ *\ x\ +\ \textcolor{num}{2};}%
 \linecode{\ \ \ \ \}}%
 \vskip4pt
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 最后才保留四位小数，避免逐项舍入。}\ */}}%
@@ -1066,27 +1063,25 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{03}{等距采样求积}{2025 年计算机}
+\clearpage
+\problem{a}{q}{03}{等距采样求积}{2025 年计算机}
 {\fontsize{10.8}{16.7}\selectfont
 {\sffamily\bfseries 思路}\quad 对照第 2 题，先改分段数和函数，再把累加改成累乘。算阶乘时也从 1 开始乘。四等分后要计算五个点。令 $x_i=l+i(r-l)/4$，依次把 $x_i^2-x_i+1$ 乘入初值为 1 的累乘器。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 若区间为 $[0,3]$，步长应为 0.75。C 语言中两个整数相除会舍去小数部分，因此计算步长时要用 4.0 作除数。\par\smallskip
 }\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
 \linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ l;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ r;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ i,\ l,\ r;}%
 \linecode{\ \ \ \ \textcolor{kw}{double}\ product\ =\ \textcolor{num}{1};}%
 \linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d\%d}\textcolor{str}{"},\ \&l,\ \&r);}%
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 将区间四等分，依次乘入五个端点的函数值。}\ */}}%
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <=\ \textcolor{num}{4};\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{double}\ x\ =\ l\ +\ (((r\ -\ l)\ *\ i)\ /\ \textcolor{num}{4.0});}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{double}\ x\ =\ l\ +\ (r\ -\ l)\ *\ i\ /\ \textcolor{num}{4.0};}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 累乘本次采样值}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ product\ *=\ ((x\ *\ x)\ -\ x)\ +\ \textcolor{num}{1};}%
+\linecode{\ \ \ \ \ \ \ \ product\ *=\ x\ *\ x\ -\ x\ +\ \textcolor{num}{1};}%
 \linecode{\ \ \ \ \}}%
 \vskip4pt
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 统一按四位小数输出乘积。}\ */}}%
@@ -1094,26 +1089,22 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{04}{星号平行四边形}{不明确}
+\clearpage
+\problem{a}{q}{04}{星号平行四边形}{不明确}
 {\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 画菱形时，空格数和星号数都随行号变化。这里把星号数固定为 {\ttfamily\color{ink}n}，只改空格数。从第 0 行开始编号。第 $i$ 行先输出 $i$ 个空格，再输出 $n$ 个星号。行与行之间只有缩进量在变化。\par\smallskip
+{\sffamily\bfseries 思路}\quad 与经典的画菱形问题（空格数和星号数都随行号变化）不同，这一题把每行的星号数固定为 {\ttfamily\color{ink}n}，只改空格数。从第 0 行开始编号。第 $i$ 行先输出 $i$ 个空格，再输出 $n$ 个星号。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 当 $n=3$ 时，各行开头分别有 0、1、2 个空格。每行的最后一个星号后直接换行。\par\smallskip
 \inputrange{$1\leq n\leq 100$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
 \linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ row;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ j;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ n;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ row,\ j,\ n;}%
 \linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&n);}%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 外层循环决定当前行。}\ */}}%
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (row\ =\ \textcolor{num}{0};\ row\ <\ n;\ row++)\ \{}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 每下一行，行首多留一个空格。}\ */}}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{0};\ j\ <\ row;\ j++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 第}\ row\ {\sffamily 行的缩进}\ */}}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{\ }\textcolor{str}{'});}%
 \linecode{\ \ \ \ \ \ \ \ \}}%
 \vskip4pt
@@ -1128,13 +1119,13 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{05}{用指针求五数之和}{不明确}
+\clearpage
+\problem{a}{q}{05}{用指针求五数之和}{不明确}
 {\fontsize{10.8}{16.7}\selectfont
 {\sffamily\bfseries 思路}\quad 把读入、处理和输出分开。这里让 {\ttfamily\color{ink}main} 负责读写，{\ttfamily\color{ink}sum} 只负责求和。把数组名作为实参传给 sum，函数接收的是首元素的地址。下标访问 {\ttfamily\color{ink}p[i]} 等价于 {\ttfamily\color{ink}*(p+i)}，因此可以依次累加数组元素。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 仅凭首地址无法知道数组有多少个元素。传入 $n=5$ 后，循环只访问下标 0 至 4。\par\smallskip
 }\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{sum}(\textcolor{kw}{int}\ *p,\ \textcolor{kw}{int}\ n)}%
@@ -1158,18 +1149,17 @@
 \linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&a[i]);}%
 \linecode{\ \ \ \ \}}%
 \vskip4pt
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 数组长度另行传入}\ */}}%
 \linecode{\ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"},\ \textcolor{fn}{sum}(a,\ \textcolor{num}{5}));}%
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{06}{寻找局部极大值}{2025 年计算机}
+\clearpage
+\problem{a}{q}{06}{寻找局部极大值}{2025 年计算机}
 {\fontsize{10.8}{16.7}\selectfont
 {\sffamily\bfseries 思路}\quad 求整个数组的最大值时，要记住目前最大的数。求局部极大值时，只需比较左右邻居。当 $a_{i-1}<a_i$ 且 $a_i>a_{i+1}$ 时，$i$ 就是峰顶。按 $i$ 递增的顺序扫描，左端点 $i-1$ 也依次递增，无需排序。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 只有下标 1 至 $n-2$ 同时有左右邻居。相邻元素相等时不构成峰顶，例如 2、3、3、1 中没有峰顶。\par\smallskip
 \inputrange{$3\leq n\leq 1000$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
@@ -1199,13 +1189,13 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{07}{回文数统计}{2026 年微电子}
+\clearpage
+\problem{a}{q}{07}{回文数统计}{2026 年微电子}
 {\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 沿用第 1 题的拆位方法，每取出一个个位，就把它接到新数的右边。枚举 $1$ 至 $n$ 的整数。每次取出末位数字 $d$，用 $r=10r+d$ 把它接到逆序数末尾。拆位结束后比较逆序数和原数。\par\smallskip
+{\sffamily\bfseries 思路}\quad 依次枚举 1 到 $n$。把当前数复制到 $x$，每次取出个位，加到逆序数的末尾，再将 $x$ 整除以 10。逆序数等于原数时，输出原数并计数。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 处理 121 时，逆序数依次变为 1、12、121。用副本拆位，原数仍可用于比较和输出。\par\smallskip
 \inputrange{$1\leq n\leq 10000$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
@@ -1216,8 +1206,11 @@
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{1};\ i\ <=\ n;\ i++)\ \{}%
 \linecode{\ \ \ \ \ \ \ \ rev\ =\ \textcolor{num}{0};}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 用副本}\ x\ {\sffamily 拆位，保留原数}\ i\ {\sffamily 以便比较。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (x\ =\ i;\ x\ >\ \textcolor{num}{0};\ x\ /=\ \textcolor{num}{10})}%
+\linecode{\ \ \ \ \ \ \ \ x\ =\ i;}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{while}\ (x\ >\ \textcolor{num}{0})\ \{}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ rev\ =\ rev\ *\ \textcolor{num}{10}\ +\ x\ \%\ \textcolor{num}{10};}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ x\ /=\ \textcolor{num}{10};}%
+\linecode{\ \ \ \ \ \ \ \ \}}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 正读和反读相同才输出并计数。}\ */}}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (rev\ ==\ i)\ \{}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (count\ >\ \textcolor{num}{0})}%
@@ -1230,13 +1223,13 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{08}{输出闰年年份}{2026 年计算机}
+\clearpage
+\problem{a}{q}{08}{输出闰年年份}{2026 年计算机}
 {\fontsize{10.8}{16.7}\selectfont
 {\sffamily\bfseries 思路}\quad 直接用 {\ttfamily\color{ink}check} 判断闰年，再套用第 4 题逐行输出的写法。把所有年份看成一条连续序列，每输出一行就把下一行的目标个数减 1。年份变量放在外层循环之前初始化，换行时继续向后查找。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 1900 能被 100 整除却不能被 400 整除，所以从 1904 开始输出。2000 能被 400 整除，应当保留。总共输出 $n(n+1)/2$ 个年份。\par\smallskip
 \inputrange{$1\leq n\leq 100$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \vskip4pt
 \linecode{\textcolor{cm}{/*\ {\sffamily 普通年份看能否被}\ 4\ {\sffamily 整除，世纪年份看能否被}\ 400\ {\sffamily 整除。}\ */}}%
@@ -1247,11 +1240,11 @@
 \vskip4pt
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
 \linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ n,\ i,\ y\ =\ \textcolor{num}{1900};}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ n,\ width,\ i,\ y\ =\ \textcolor{num}{1900};}%
 \linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&n);}%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ n\ {\sffamily 同时表示当前行要输出的年份数。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{while}\ (n\ >\ \textcolor{num}{0})\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ n;\ i++)\ \{}%
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 每行少输出一个年份，年份本身连续递增。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{for}\ (width\ =\ n;\ width\ >\ \textcolor{num}{0};\ width--)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ width;\ i++)\ \{}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 跳过平年，找到下一个闰年。}\ */}}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{while}\ (!\textcolor{fn}{check}(y))}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ y++;}%
@@ -1260,445 +1253,18 @@
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ y);}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ y++;}%
 \linecode{\ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 换行后减少一个输出位置，年份继续递增。}\ */}}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{puts}(\textcolor{str}{"}\textcolor{str}{"});}%
-\linecode{\ \ \ \ \ \ \ \ n--;}%
 \linecode{\ \ \ \ \}}%
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{09}{矩阵对角线求和}{2025 年微电子}
+\clearpage
+\problem{a}{q}{09}{矩阵旋转与对角线求和}{2026 年自动化}
 {\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 找鞍点时要沿行、列扫描。这里一旦确定行号，对角线上的列号也就确定了。下标从 0 开始。主对角线上的位置满足 $j=i$，副对角线上的位置满足 $j=2-i$。两个函数分别沿各自的对角线访问三个元素。\par\smallskip
-{\sffamily\bfseries 注意/提示}\quad 本题要求两个独立的和，中心元素在每个和中各出现一次。第 19 题只输出一个总和，才需要去重。\par\smallskip
-}\smallskip{\bfseries 参考代码}\par
-\sourcebox{11.2pt}{%
-\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
-\vskip4pt
-\linecode{\textcolor{kw}{int}\ \textcolor{fn}{diagonalSum}(\textcolor{kw}{int}\ matrix[\textcolor{num}{3}][\textcolor{num}{3}])}%
-\linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ s\ =\ \textcolor{num}{0};}%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 主对角线的行、列下标相等。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ \textcolor{num}{3};\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ s\ +=\ matrix[i][i];}%
-\linecode{\ \ \ \ \}}%
-\vskip4pt
-\linecode{\ \ \ \ \textcolor{kw}{return}\ s;}%
-\linecode{\}}%
-\vskip4pt
-\linecode{\textcolor{kw}{int}\ \textcolor{fn}{AntidiagonalSum}(\textcolor{kw}{int}\ matrix[\textcolor{num}{3}][\textcolor{num}{3}])}%
-\linecode{\{}%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 列从右往左}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ s\ =\ \textcolor{num}{0};}%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 副对角线的行、列下标之和是}\ 2{\sffamily 。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ \textcolor{num}{3};\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ s\ +=\ matrix[i][\textcolor{num}{2}\ -\ i];}%
-\linecode{\ \ \ \ \}}%
-\vskip4pt
-\linecode{\ \ \ \ \textcolor{kw}{return}\ s;}%
-\linecode{\}}%
-\vskip4pt
-\linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
-\linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ j;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ a[\textcolor{num}{3}][\textcolor{num}{3}];}%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 逐行读入矩阵，供两个求和函数分别使用。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ \textcolor{num}{3};\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{0};\ j\ <\ \textcolor{num}{3};\ j++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&a[i][j]);}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \}}%
-\vskip4pt
-\linecode{\ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d\ \%d}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"},\ \textcolor{fn}{diagonalSum}(a),\ \textcolor{fn}{AntidiagonalSum}(a));}%
-\linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
-\linecode{\}}%
-}\par
-
-\clearpage\problem{a}{q}{10}{偶数列中的闰年}{2024 年计算机}
-{\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 第 8 题是自己生成年份，这里从输入读取年份。两题共用同一个 {\ttfamily\color{ink}check}，只需在调用前加上偶数列的限制。逐个读入年份，只对列号为偶数的元素判断是否为闰年。每读完一个数就能完成处理，无需保存整个矩阵。\par\smallskip
-{\sffamily\bfseries 注意/提示}\quad 样例中只检查第 2 列的 1900 和 2000。1900 不能被 400 整除，2000 可以，所以结果为 2000。第 1 列的 2000 不参与求和。\par\smallskip
-\inputrange{$1\leq m,n\leq 100$，年份为 1 至 9999}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
-\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
-\vskip4pt
-\linecode{\textcolor{cm}{/*\ {\sffamily 普通年份看能否被}\ 4\ {\sffamily 整除，世纪年份看能否被}\ 400\ {\sffamily 整除。}\ */}}%
-\linecode{\textcolor{kw}{int}\ \textcolor{fn}{check}(\textcolor{kw}{int}\ y)}%
-\linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{return}\ (y\ \%\ \textcolor{num}{4}\ ==\ \textcolor{num}{0}\ \&\&\ y\ \%\ \textcolor{num}{100}\ !=\ \textcolor{num}{0})\ ||\ y\ \%\ \textcolor{num}{400}\ ==\ \textcolor{num}{0};}%
-\linecode{\}}%
-\vskip4pt
-\linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
-\linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ row,\ col,\ m,\ n;}%
-\linecode{\ \ \ \ \textcolor{kw}{long}\ total\ =\ \textcolor{num}{0};}%
-\linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d\%d}\textcolor{str}{"},\ \&m,\ \&n);}%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 行列编号都从}\ 1\ {\sffamily 开始，与题目一致。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{for}\ (row\ =\ \textcolor{num}{1};\ row\ <=\ m;\ row++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (col\ =\ \textcolor{num}{1};\ col\ <=\ n;\ col++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{int}\ y;}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&y);}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 先限定偶数列，再判断普通闰年和世纪闰年。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (col\ \%\ \textcolor{num}{2}\ ==\ \textcolor{num}{0}\ \&\&\ \textcolor{fn}{check}(y))\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ total\ +=\ y;}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \}}%
-\vskip4pt
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 年份均为正，}total\ {\sffamily 为}\ 0\ {\sffamily 说明没有符合条件的闰年。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{if}\ (total\ >\ \textcolor{num}{0})}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%ld}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"},\ total);}%
-\linecode{\ \ \ \ \textcolor{kw}{else}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{puts}(\textcolor{str}{"}\textcolor{str}{-1}\textcolor{str}{"});}%
-\linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
-\linecode{\}}%
-}\par
-
-\clearpage\problem{a}{q}{11}{字符分类与替换}{2025 年微电子}
-{\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 先将字符分类，再原地替换。计数和替换写在同一个分支里。逐个读取字符，先按原字符分类计数，再在原位置完成替换。每个输入字符都恰好对应一个输出字符，字符串的长度不变。\par\smallskip
-{\sffamily\bfseries 注意/提示}\quad 大写字母变成小写后，若立即对新字符再做小写判断，就可能把它改回去。每轮只处理原字符所属的一类。使用 {\ttfamily\color{ink}<ctype.h>} 中的 {\ttfamily\color{ink}isupper}、{\ttfamily\color{ink}islower} 或 {\ttfamily\color{ink}isdigit} 时，可先将字符转成 {\ttfamily\color{ink}unsigned\ char}，例如 {\ttfamily\color{ink}isupper((unsigned\ char)c)}。大小写转换可用 {\ttfamily\color{ink}tolower} 和 {\ttfamily\color{ink}toupper}。\par\smallskip
-}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
-\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
-\vskip4pt
-\linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
-\linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
-\linecode{\ \ \ \ \textcolor{kw}{char}\ s[\textcolor{num}{101}];}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ upper\ =\ \textcolor{num}{0};}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ lower\ =\ \textcolor{num}{0};}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ digit\ =\ \textcolor{num}{0};}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ other\ =\ \textcolor{num}{0};}%
-\linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%100s}\textcolor{str}{"},\ s);}%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 每轮按替换前的字符分类。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ s[i]\ !=\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{char}\ c\ =\ s[i];}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 大写字母计数后转成小写。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (c\ >=\ \textcolor{str}{'}\textcolor{str}{A}\textcolor{str}{'}\ \&\&\ c\ <=\ \textcolor{str}{'}\textcolor{str}{Z}\textcolor{str}{'})\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ upper++;}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ s[i]\ =\ c\ -\ \textcolor{str}{'}\textcolor{str}{A}\textcolor{str}{'}\ +\ \textcolor{str}{'}\textcolor{str}{a}\textcolor{str}{'};}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 小写字母计数后转成大写。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{else}\ \textcolor{kw}{if}\ (c\ >=\ \textcolor{str}{'}\textcolor{str}{a}\textcolor{str}{'}\ \&\&\ c\ <=\ \textcolor{str}{'}\textcolor{str}{z}\textcolor{str}{'})\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ lower++;}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ s[i]\ =\ c\ -\ \textcolor{str}{'}\textcolor{str}{a}\textcolor{str}{'}\ +\ \textcolor{str}{'}\textcolor{str}{A}\textcolor{str}{'};}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 数字只计数一次，再替换为星号。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{else}\ \textcolor{kw}{if}\ (c\ >=\ \textcolor{str}{'}\textcolor{str}{0}\textcolor{str}{'}\ \&\&\ c\ <=\ \textcolor{str}{'}\textcolor{str}{9}\textcolor{str}{'})\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ digit++;}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ s[i]\ =\ \textcolor{str}{'}\textcolor{str}{*}\textcolor{str}{'};}%
-\linecode{\ \ \ \ \ \ \ \ \}\ \textcolor{kw}{else}\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ other++;}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \}}%
-\vskip4pt
-\linecode{\ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d\ \%d\ \%d\ \%d}\textcolor{str}{\textbackslash{}n}\textcolor{str}{\%s}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"},\ upper,\ lower,\ digit,\ other,\ s);}%
-\linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
-\linecode{\}}%
-}\par
-
-%
-\clearpage\problem{a}{q}{12}{行列最小值中的最大值}{不明确}
-{\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 固定行号找行最小值，交换两层循环的次序就能找列最小值。先找每行的最小值，再找每列的最小值。每得到一个最小值就和当前答案比较，因此不用再开数组保存这八个数。\par\smallskip
-{\sffamily\bfseries 注意/提示}\quad 若候选值为 $-8,-3,-5$，最大值应为 $-3$。把答案初始化为 0 会出错，应从实际候选值（如第一行的最小值）开始。\par\smallskip
-}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.1pt}{%
-\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
-\vskip4pt
-\linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
-\linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ j;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ a[\textcolor{num}{3}][\textcolor{num}{5}];}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ best;}%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 保存矩阵，便于先按行再按列访问。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ \textcolor{num}{3};\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{0};\ j\ <\ \textcolor{num}{5};\ j++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&a[i][j]);}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \}}%
-\vskip4pt
-}\par
-
-\clearpage{\bfseries\large 12　行列最小值中的最大值（续）}\par\medskip
-\sourcebox{12.4pt}{%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 逐行求最小值，用它更新全局最大值。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ \textcolor{num}{3};\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 本行首元素}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{int}\ low\ =\ a[i][\textcolor{num}{0}];}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{1};\ j\ <\ \textcolor{num}{5};\ j++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (a[i][j]\ <\ low)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ low\ =\ a[i][j];}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\vskip4pt
-\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 第一行的最小值直接作为初始最大值，避免全负数时出错。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (i\ ==\ \textcolor{num}{0}\ ||\ low\ >\ best)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ best\ =\ low;}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \}}%
-\vskip4pt
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 改按列扫描，继续与前面得到的结果比较。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{0};\ j\ <\ \textcolor{num}{5};\ j++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 本列首元素}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{int}\ low\ =\ a[\textcolor{num}{0}][j];}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{1};\ i\ <\ \textcolor{num}{3};\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (a[i][j]\ <\ low)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ low\ =\ a[i][j];}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\vskip4pt
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (low\ >\ best)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ best\ =\ low;}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \}}%
-\vskip4pt
-\linecode{\ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"},\ best);}%
-\linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
-\linecode{\}}%
-}\par
-
-\clearpage\problem{a}{q}{13}{方阵的水平与垂直翻转}{2026 年微电子}
-{\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 遍历矩阵时，把其中一个下标倒过来读。先用一行 {\ttfamily\color{ink}1\ 2\ 3} 验证列号的变化。左右翻转只改变列号，上下翻转只改变行号。输出位置 $(i,j)$ 分别读取原矩阵的 $(i,n-1-j)$ 和 $(n-1-i,j)$。\par\smallskip
-{\sffamily\bfseries 注意/提示}\quad 两次翻转都以原矩阵为起点。若在左右翻转的结果上继续上下翻转，得到的是旋转 $180^\circ$ 后的矩阵。\par\smallskip
-\inputrange{$1\leq n\leq 100$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
-\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
-\vskip4pt
-\linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
-\linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ a[\textcolor{num}{100}][\textcolor{num}{100}],\ n,\ i,\ j;}%
-\linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&n);}%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 先保存输入，两种翻转都从原矩阵读取。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ n;\ i++)}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{0};\ j\ <\ n;\ j++)}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&a[i][j]);}%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 行不变，每行从右向左读。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ n;\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{0};\ j\ <\ n;\ j++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (j\ >\ \textcolor{num}{0})}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{\ }\textcolor{str}{'});}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ a[i][n\ -\ \textcolor{num}{1}\ -\ j]);}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{\textbackslash{}n}\textcolor{str}{'});}%
-\linecode{\ \ \ \ \}}%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 列不变，从最后一行向上读。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ n;\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{0};\ j\ <\ n;\ j++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (j\ >\ \textcolor{num}{0})}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{\ }\textcolor{str}{'});}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ a[n\ -\ \textcolor{num}{1}\ -\ i][j]);}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{\textbackslash{}n}\textcolor{str}{'});}%
-\linecode{\ \ \ \ \}}%
-\linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
-\linecode{\}}%
-}\par
-
-\clearpage\problem{a}{q}{14}{自守数}{2026 年自动化}
-{\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 从 1 开始逐个检查。第 1 题用取余截取个位，这里要一次截取与原数位数相同的末尾数字。若 $x$ 有 $k$ 位，取 $x^2$ 的末 $k$ 位等价于求 $x^2\bmod 10^k$。从小到大枚举，只在位数增加时把模数乘 10。\par\smallskip
-{\sffamily\bfseries 注意/提示}\quad $25^2=625$，而 $625\bmod 100=25$，所以 25 是自守数。模数由原数的位数决定。\par\smallskip
-\inputrange{$1\leq n\leq 46340$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
-\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
-\vskip4pt
-\linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
-\linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{long}\ i,\ n,\ mod\ =\ \textcolor{num}{10};}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ count\ =\ \textcolor{num}{0};}%
-\linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%ld}\textcolor{str}{"},\ \&n);}%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 从}\ 1\ {\sffamily 开始枚举，包含右端点}\ n{\sffamily 。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{1};\ i\ <=\ n;\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 位数增加时，模数也要扩大十倍。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (i\ ==\ mod)}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ mod\ *=\ \textcolor{num}{10};}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 对平方取余，截取与原数等长的末尾数字。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (i\ *\ i\ \%\ mod\ ==\ i)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (count\ >\ \textcolor{num}{0})}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{\ }\textcolor{str}{'});}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%ld}\textcolor{str}{"},\ i);}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ count++;}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \}}%
-\linecode{\ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\textbackslash{}n}\textcolor{str}{\%d}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"},\ count);}%
-\linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
-\linecode{\}}%
-}\par
-
-%
-\clearpage\problem{a}{q}{15}{正整数分解质因数}{不明确}
-{\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 同一个质因子可能出现多次。例如 12 除以 2 得到 6，还得再除一次 2。从 2 开始试除。找到一个因子后反复除尽，再尝试下一个因子。更小的质因子都已除尽，故此时找到的因子一定是质数。\par\smallskip
-{\sffamily\bfseries 注意/提示}\quad 当 $d^2$ 大于剩余的数时，若剩下的数仍大于 1，它本身就是质数。代码用 $d\leq n/d$ 判断，避免直接计算平方。\par\smallskip
-\inputrange{$1\leq n\leq 10^9$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
-\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
-\vskip4pt
-\linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
-\linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ d;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ n;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ first\ =\ \textcolor{num}{1};}%
-\linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&n);}%
-\linecode{\ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d=}\textcolor{str}{"},\ n);}%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 从最小候选因子开始试除。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{for}\ (d\ =\ \textcolor{num}{2};\ d\ <=\ (n\ /\ d);\ d++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 同一个因子能除几次就输出几次。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{while}\ ((n\ \%\ d)\ ==\ \textcolor{num}{0})\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 乘号只出现在两个因子之间。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (!first)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{*}\textcolor{str}{'});}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ d);}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ first\ =\ \textcolor{num}{0};}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 下一轮继续处理剩下的部分}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ n\ /=\ d;}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \}}%
-\vskip4pt
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 处理剩余质因子或没有输出过因子的情况。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{if}\ ((n\ >\ \textcolor{num}{1})\ ||\ first)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (!first)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{*}\textcolor{str}{'});}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ n);}%
-\linecode{\ \ \ \ \}}%
-\linecode{\ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{\textbackslash{}n}\textcolor{str}{'});}%
-\linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
-\linecode{\}}%
-}\par
-
-\clearpage\problem{a}{q}{16}{用级数计算双曲余弦}{2024 年计算机}
-{\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 求阶乘之和时，用一个变量保存当前阶乘，另一个保存累加和。这里也把当前项和累加和分开保存，按精度决定何时停止。设第 $k$ 项为 $t_k=x^{2k}/(2k)!$。相邻两项相除后，大部分因子抵消，因此只需保存上一项。\par\smallskip
-{\sffamily\bfseries 注意/提示}\quad 从 $t_0=1$ 开始，按 $t_k=t_{k-1}x^2/[(2k-1)(2k)]$ 更新。先判断新项是否小于 $10^{-6}$，再决定是否累加。\par\smallskip
-}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
-\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
-\vskip4pt
-\linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
-\linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ k;}%
-\linecode{\ \ \ \ \textcolor{kw}{double}\ x;}%
-\linecode{\ \ \ \ \textcolor{kw}{double}\ term\ =\ \textcolor{num}{1};}%
-\linecode{\ \ \ \ \textcolor{kw}{double}\ total\ =\ \textcolor{num}{1};}%
-\linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%lf}\textcolor{str}{"},\ \&x);}%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 利用相邻两项的比值递推，省去单独求阶乘。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{for}\ (k\ =\ \textcolor{num}{1};;\ k++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ term\ *=\ (x\ /\ ((\textcolor{num}{2}\ *\ k)\ -\ \textcolor{num}{1}))\ *\ (x\ /\ (\textcolor{num}{2}\ *\ k));}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 先判断精度，过小的这一项不计入结果。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (term\ <\ \textcolor{num}{1e-6})\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 小于阈值的第一项不计入}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{break};}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \ \ \ \ total\ +=\ term;}%
-\linecode{\ \ \ \ \}}%
-\vskip4pt
-\linecode{\ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%.5f}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"},\ total);}%
-\linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
-\linecode{\}}%
-}\par
-
-\clearpage\problem{a}{q}{17}{数字方阵：从外到内递增}{2025 年计算机}
-{\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 第 4 题的空格数只看行号。现在行号和列号都影响输出，先分别算到最近横边和竖边的距离，再取较小值。一个格子属于哪一圈，取决于它离最近的边有多远。位置 $(i,j)$ 到四条边的距离分别为 $i,j,n-1-i,n-1-j$。\par\smallskip
-{\sffamily\bfseries 注意/提示}\quad 记最短距离为 $d$。最外圈的 $d=0$，往内每走一圈就增加 1，因此该格应输出 $d+1$。\par\smallskip
-\inputrange{$1\leq n\leq 100$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
-\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
-\vskip4pt
-\linecode{\textcolor{kw}{int}\ \textcolor{fn}{smaller}(\textcolor{kw}{int}\ a,\ \textcolor{kw}{int}\ b)}%
-\linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{if}\ (a\ <\ b)}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{return}\ a;}%
-\linecode{\ \ \ \ \textcolor{kw}{return}\ b;}%
-\linecode{\}}%
-\vskip4pt
-\linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
-\linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ j;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ n;}%
-\linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&n);}%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 逐行生成方阵，无需保存整个矩阵。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ n;\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{0};\ j\ <\ n;\ j++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 先分方向比较，再找最近的一条边。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{int}\ row\ =\ \textcolor{fn}{smaller}(i,\ n\ -\ \textcolor{num}{1}\ -\ i);}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{int}\ col\ =\ \textcolor{fn}{smaller}(j,\ n\ -\ \textcolor{num}{1}\ -\ j);}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{int}\ depth\ =\ \textcolor{fn}{smaller}(row,\ col);}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 第一列前不加空格。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (j\ >\ \textcolor{num}{0})\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{\ }\textcolor{str}{'});}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 最外层深度为}\ 0{\sffamily ，数值从}\ 1\ {\sffamily 开始。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ depth\ +\ \textcolor{num}{1});}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\vskip4pt
-\linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{\textbackslash{}n}\textcolor{str}{'});}%
-\linecode{\ \ \ \ \}}%
-\vskip4pt
-\linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
-\linecode{\}}%
-}\par
-
-\clearpage\problem{a}{q}{18}{回型方阵：从内到外递增}{2025 年计算机}
-{\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 保留第 17 题的两个循环和 {\ttfamily\color{ink}depth} 的算法，只改最后输出的表达式。可以把两题的最外圈、最内圈分别代入检查。从外向内编号更方便。方阵共有 $\lceil n/2\rceil$ 层，最外层的值最大。每向内一层，数值减 1。\par\smallskip
-{\sffamily\bfseries 注意/提示}\quad 当 $n=6$ 时共有三层。中心四格到最近边界的距离均为 2，因此它们的值都是 $3-2=1$。\par\smallskip
-\inputrange{$1\leq n\leq 100$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
-\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
-\vskip4pt
-\linecode{\textcolor{kw}{int}\ \textcolor{fn}{smaller}(\textcolor{kw}{int}\ a,\ \textcolor{kw}{int}\ b)}%
-\linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{if}\ (a\ <\ b)}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{return}\ a;}%
-\linecode{\ \ \ \ \textcolor{kw}{return}\ b;}%
-\linecode{\}}%
-\vskip4pt
-\linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
-\linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ j;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ n;}%
-\linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&n);}%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 从最外层向内，每深入一层数值减}\ 1{\sffamily 。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ n;\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{0};\ j\ <\ n;\ j++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 先分方向比较，再找最近的一条边。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{int}\ row\ =\ \textcolor{fn}{smaller}(i,\ n\ -\ \textcolor{num}{1}\ -\ i);}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{int}\ col\ =\ \textcolor{fn}{smaller}(j,\ n\ -\ \textcolor{num}{1}\ -\ j);}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{int}\ depth\ =\ \textcolor{fn}{smaller}(row,\ col);}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 只在相邻两项之间补空格。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (j\ >\ \textcolor{num}{0})\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{\ }\textcolor{str}{'});}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 从最外层的数值减去深度。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ ((n\ +\ \textcolor{num}{1})\ /\ \textcolor{num}{2})\ -\ depth);}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\vskip4pt
-\linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{\textbackslash{}n}\textcolor{str}{'});}%
-\linecode{\ \ \ \ \}}%
-\vskip4pt
-\linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
-\linecode{\}}%
-}\par
-
-\clearpage\problem{a}{q}{19}{矩阵旋转与对角线求和}{2026 年自动化}
-{\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 第 13 题已经练过倒序读一行。现在把一列倒着读出来，横着打印，就得到旋转后的一行。观察样例，旋转后的第一行是 7、4、1，恰好是原矩阵第一列从下到上的顺序。依此类推，输出第 $i$ 行时，只需固定原矩阵的列号 $i$，让行号从 $n-1$ 递减到 0。用下标表示为 $B_{ij}=A_{n-1-j,i}$。\par\smallskip
+{\sffamily\bfseries 思路}\quad 把原矩阵的一列从下往上读，横着输出，就得到旋转后的一行。观察样例，旋转后的第一行是 7、4、1，恰好是原矩阵第一列从下到上的顺序。依此类推，输出第 $i$ 行时，只需固定原矩阵的列号 $i$，让行号从 $n-1$ 递减到 0。用下标表示为 $B_{ij}=A_{n-1-j,i}$。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 下标从 0 开始，两条对角线分别满足 $i=j$ 和 $i+j=n-1$。用逻辑或连接这两个条件，每个位置最多执行一次加法。样例中总和为 $1+3+5+7+9=25$。直接按列输出，无需再建一个矩阵。\par\smallskip
 \inputrange{$3\leq n\leq 100$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
@@ -1732,76 +1298,441 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{20}{匹配最接近的字符}{2024 年计算机}
+\clearpage
+\problem{a}{q}{10}{偶数列中的闰年}{2024 年计算机}
 {\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 找最小值时，同时记下它的位置。这里比较的是字符间的距离，记下位置后就能取出对应字符。对第一串中的每个字符，都从第二串的首字符开始查找。以两个字符编码差的绝对值衡量距离，保留距离最小的候选。\par\smallskip
-{\sffamily\bfseries 注意/提示}\quad 若要匹配 b，候选 a 和 c 的距离均为 1。第二串为 ac 时应选 c，所以距离相等也要更新。引入 {\ttfamily\color{ink}<string.h>} 后，可写 {\ttfamily\color{ink}a[strcspn(a,\ "\textbackslash{}r\textbackslash{}n")]\ =\ '\textbackslash{}0';}。若没有换行符，返回值就是原字符串长度。第 29、30、33 题也适用。\par\smallskip
-}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.1pt}{%
+{\sffamily\bfseries 思路}\quad 第 8 题是自己生成年份，这里从输入读取年份。两题共用同一个 {\ttfamily\color{ink}check}，只需在调用前加上偶数列的限制。逐个读入年份，只对列号为偶数的元素判断是否为闰年。每读完一个数就能完成处理，无需保存整个矩阵。\par\smallskip
+{\sffamily\bfseries 注意/提示}\quad 样例中只检查第 2 列的 1900 和 2000。1900 不能被 400 整除，2000 可以，所以结果为 2000。第 1 列的 2000 不参与求和。\par\smallskip
+\inputrange{$1\leq m,n\leq 100$，年份为 1 至 9999}}\smallskip{\bfseries 参考代码}\par
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
+\vskip4pt
+\linecode{\textcolor{cm}{/*\ {\sffamily 普通年份看能否被}\ 4\ {\sffamily 整除，世纪年份看能否被}\ 400\ {\sffamily 整除。}\ */}}%
+\linecode{\textcolor{kw}{int}\ \textcolor{fn}{check}(\textcolor{kw}{int}\ y)}%
+\linecode{\{}%
+\linecode{\ \ \ \ \textcolor{kw}{return}\ (y\ \%\ \textcolor{num}{4}\ ==\ \textcolor{num}{0}\ \&\&\ y\ \%\ \textcolor{num}{100}\ !=\ \textcolor{num}{0})\ ||\ y\ \%\ \textcolor{num}{400}\ ==\ \textcolor{num}{0};}%
+\linecode{\}}%
+\vskip4pt
+\linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
+\linecode{\{}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ row,\ col,\ m,\ n;}%
+\linecode{\ \ \ \ \textcolor{kw}{long}\ total\ =\ \textcolor{num}{0};}%
+\linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d\%d}\textcolor{str}{"},\ \&m,\ \&n);}%
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 行列编号都从}\ 1\ {\sffamily 开始，与题目一致。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{for}\ (row\ =\ \textcolor{num}{1};\ row\ <=\ m;\ row++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (col\ =\ \textcolor{num}{1};\ col\ <=\ n;\ col++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{int}\ y;}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&y);}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 先限定偶数列，再判断普通闰年和世纪闰年。}\ */}}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (col\ \%\ \textcolor{num}{2}\ ==\ \textcolor{num}{0}\ \&\&\ \textcolor{fn}{check}(y))\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ total\ +=\ y;}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \}}%
+\linecode{\ \ \ \ \ \ \ \ \}}%
+\linecode{\ \ \ \ \}}%
+\vskip4pt
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 年份均为正，}total\ {\sffamily 为}\ 0\ {\sffamily 说明没有符合条件的闰年。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{if}\ (total\ >\ \textcolor{num}{0})}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%ld}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"},\ total);}%
+\linecode{\ \ \ \ \textcolor{kw}{else}}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{puts}(\textcolor{str}{"}\textcolor{str}{-1}\textcolor{str}{"});}%
+\linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
+\linecode{\}}%
+}\par
+\clearpage
+\problem{a}{q}{11}{字符分类与替换}{2025 年微电子}
+{\fontsize{10.8}{16.7}\selectfont
+{\sffamily\bfseries 思路}\quad 先按原字符分类计数，再在同一分支内完成替换。大写转小写，小写转大写，数字改为星号，其余字符保留。\par\smallskip
+{\sffamily\bfseries 注意/提示}\quad 每个字符只进入一个分支，避免刚转成小写又被转回大写。调用 {\ttfamily\color{ink}<ctype.h>} 中的函数前，先将字符转成 {\ttfamily\color{ink}unsigned\ char}。\par\smallskip
+}\smallskip{\bfseries 参考代码}\par
+\sourcebox{11.4pt}{%
+\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
+\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<ctype.h>}}%
+\vskip4pt
+\linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
+\linecode{\{}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
+\linecode{\ \ \ \ \textcolor{kw}{char}\ s[\textcolor{num}{101}];}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ upper\ =\ \textcolor{num}{0};}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ lower\ =\ \textcolor{num}{0};}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ digit\ =\ \textcolor{num}{0};}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ other\ =\ \textcolor{num}{0};}%
+\linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%100s}\textcolor{str}{"},\ s);}%
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 每轮按替换前的字符分类。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ s[i]\ !=\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};\ i++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{unsigned}\ \textcolor{kw}{char}\ c\ =\ (\textcolor{kw}{unsigned}\ \textcolor{kw}{char})s[i];}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 大写字母计数后转成小写。}\ */}}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (\textcolor{fn}{isupper}(c))\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ upper++;}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ s[i]\ =\ \textcolor{fn}{tolower}(c);}%
+\linecode{\ \ \ \ \ \ \ \ \}}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 小写字母计数后转成大写。}\ */}}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{else}\ \textcolor{kw}{if}\ (\textcolor{fn}{islower}(c))\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ lower++;}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ s[i]\ =\ \textcolor{fn}{toupper}(c);}%
+\linecode{\ \ \ \ \ \ \ \ \}}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 数字只计数一次，再替换为星号。}\ */}}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{else}\ \textcolor{kw}{if}\ (\textcolor{fn}{isdigit}(c))\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ digit++;}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ s[i]\ =\ \textcolor{str}{'}\textcolor{str}{*}\textcolor{str}{'};}%
+\linecode{\ \ \ \ \ \ \ \ \}\ \textcolor{kw}{else}\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ other++;}%
+\linecode{\ \ \ \ \ \ \ \ \}}%
+\linecode{\ \ \ \ \}}%
+\vskip4pt
+\linecode{\ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d\ \%d\ \%d\ \%d}\textcolor{str}{\textbackslash{}n}\textcolor{str}{\%s}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"},\ upper,\ lower,\ digit,\ other,\ s);}%
+\linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
+\linecode{\}}%
+}\par
+\clearpage
+\problem{a}{q}{12}{行列最小值中的最大值}{不明确}
+{\fontsize{10.8}{16.7}\selectfont
+{\sffamily\bfseries 思路}\quad 先固定行号，逐行求最小值。再固定列号，逐列求最小值。每得到一个候选值就更新最大值，无需把八个候选值都存下来。\par\smallskip
+{\sffamily\bfseries 注意/提示}\quad 若所有元素均为负数，把最大值初始化为 0 会出错。{\ttfamily\color{ink}<limits.h>} 中的 {\ttfamily\color{ink}INT\_MIN} 是 {\ttfamily\color{ink}int} 能表示的最小值，可用作初值。在常见的 32 位补码表示下，其值为 −2147483648。\par\smallskip
+}\smallskip{\bfseries 参考代码}\par
+\sourcebox{10.9pt}{%
+\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
+\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<limits.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
 \linecode{\{}%
 \linecode{\ \ \ \ \textcolor{kw}{int}\ i,\ j;}%
-\linecode{\ \ \ \ \textcolor{kw}{char}\ a[\textcolor{num}{1026}];}%
-\linecode{\ \ \ \ \textcolor{kw}{char}\ b[\textcolor{num}{1026}];}%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 整行读取，保留参与匹配的空格。}\ */}}%
-\linecode{\ \ \ \ \textcolor{fn}{fgets}(a,\ \textcolor{kw}{sizeof}(a),\ stdin);}%
-\linecode{\ \ \ \ \textcolor{fn}{fgets}(b,\ \textcolor{kw}{sizeof}(b),\ stdin);}%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 去掉字符串末尾的换行符。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ a[i]\ !=\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (a[i]\ ==\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}r}\textcolor{str}{'}\ ||\ a[i]\ ==\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}n}\textcolor{str}{'})\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ a[i]\ =\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{break};}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ a[\textcolor{num}{3}][\textcolor{num}{5}];}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ best\ =\ INT\_MIN;\ \ \textcolor{cm}{/*\ {\sffamily 所有候选值都可能为负数。}\ */}}%
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 保存矩阵，便于先按行再按列访问。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ \textcolor{num}{3};\ i++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{0};\ j\ <\ \textcolor{num}{5};\ j++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&a[i][j]);}%
 \linecode{\ \ \ \ \ \ \ \ \}}%
 \linecode{\ \ \ \ \}}%
-\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ b[i]\ !=\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (b[i]\ ==\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}r}\textcolor{str}{'}\ ||\ b[i]\ ==\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}n}\textcolor{str}{'})\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ b[i]\ =\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{break};}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \}}%
-}\par
-
-\clearpage{\bfseries\large 20　匹配最接近的字符（续）}\par\medskip
-\sourcebox{12.4pt}{%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 为第一串的每个字符重新寻找候选。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ a[i]\ !=\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{int}\ best\ =\ \textcolor{num}{0};}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{int}\ minDiff\ =\ a[i]\ -\ b[\textcolor{num}{0}];}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (minDiff\ <\ \textcolor{num}{0})\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ minDiff\ =\ -minDiff;}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 第一个候选已选中，从第二个开始比较。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{1};\ b[j]\ !=\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};\ j++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{int}\ diff\ =\ a[i]\ -\ b[j];}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (diff\ <\ \textcolor{num}{0})\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ diff\ =\ -diff;}%
+\vskip4pt
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 逐行求最小值，用它更新全局最大值。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ \textcolor{num}{3};\ i++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{int}\ low\ =\ a[i][\textcolor{num}{0}];}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{1};\ j\ <\ \textcolor{num}{5};\ j++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (a[i][j]\ <\ low)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ low\ =\ a[i][j];}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 距离相等也更新，优先保留靠后的字符。}\ */}}%
+\linecode{\ \ \ \ \ \ \ \ \}}%
+\vskip4pt
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (low\ >\ best)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ best\ =\ low;}%
+\linecode{\ \ \ \ \ \ \ \ \}}%
+\linecode{\ \ \ \ \}}%
+\vskip4pt
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 改按列扫描，继续与前面得到的结果比较。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{0};\ j\ <\ \textcolor{num}{5};\ j++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{int}\ low\ =\ a[\textcolor{num}{0}][j];}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{1};\ i\ <\ \textcolor{num}{3};\ i++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (a[i][j]\ <\ low)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ low\ =\ a[i][j];}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \}}%
+\linecode{\ \ \ \ \ \ \ \ \}}%
+\vskip4pt
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (low\ >\ best)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ best\ =\ low;}%
+\linecode{\ \ \ \ \ \ \ \ \}}%
+\linecode{\ \ \ \ \}}%
+\vskip4pt
+\linecode{\ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"},\ best);}%
+\linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
+\linecode{\}}%
+}\par
+\clearpage
+\problem{a}{q}{13}{方阵的水平与垂直翻转}{2026 年微电子}
+{\fontsize{10.8}{16.7}\selectfont
+{\sffamily\bfseries 思路}\quad 遍历矩阵时，把其中一个下标倒过来读。先用一行 {\ttfamily\color{ink}1\ 2\ 3} 验证列号的变化。左右翻转只改变列号，上下翻转只改变行号。输出位置 $(i,j)$ 分别读取原矩阵的 $(i,n-1-j)$ 和 $(n-1-i,j)$。\par\smallskip
+{\sffamily\bfseries 注意/提示}\quad 两次翻转都以原矩阵为起点。若在左右翻转的结果上继续上下翻转，得到的是旋转 $180^\circ$ 后的矩阵。\par\smallskip
+\inputrange{$1\leq n\leq 100$}}\smallskip{\bfseries 参考代码}\par
+\sourcebox{12.6pt}{%
+\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
+\vskip4pt
+\linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
+\linecode{\{}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ a[\textcolor{num}{100}][\textcolor{num}{100}],\ n,\ i,\ j;}%
+\linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&n);}%
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 先保存输入，两种翻转都从原矩阵读取。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ n;\ i++)}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{0};\ j\ <\ n;\ j++)}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&a[i][j]);}%
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 行不变，每行从右向左读。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ n;\ i++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{0};\ j\ <\ n;\ j++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (j\ >\ \textcolor{num}{0})}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{\ }\textcolor{str}{'});}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ a[i][n\ -\ \textcolor{num}{1}\ -\ j]);}%
+\linecode{\ \ \ \ \ \ \ \ \}}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{\textbackslash{}n}\textcolor{str}{'});}%
+\linecode{\ \ \ \ \}}%
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 列不变，从最后一行向上读。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ n;\ i++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{0};\ j\ <\ n;\ j++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (j\ >\ \textcolor{num}{0})}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{\ }\textcolor{str}{'});}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ a[n\ -\ \textcolor{num}{1}\ -\ i][j]);}%
+\linecode{\ \ \ \ \ \ \ \ \}}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{\textbackslash{}n}\textcolor{str}{'});}%
+\linecode{\ \ \ \ \}}%
+\linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
+\linecode{\}}%
+}\par
+\clearpage
+\problem{a}{q}{14}{自守数}{2026 年自动化}
+{\fontsize{10.8}{16.7}\selectfont
+{\sffamily\bfseries 思路}\quad 从 1 开始逐个检查。第 1 题用取余截取个位，这里要一次截取与原数位数相同的末尾数字。若 $x$ 有 $k$ 位，取 $x^2$ 的末 $k$ 位等价于求 $x^2\bmod 10^k$。从小到大枚举，只在位数增加时把模数乘 10。\par\smallskip
+{\sffamily\bfseries 注意/提示}\quad $25^2=625$，而 $625\bmod 100=25$，所以 25 是自守数。模数由原数的位数决定。\par\smallskip
+\inputrange{$1\leq n\leq 46340$}}\smallskip{\bfseries 参考代码}\par
+\sourcebox{12.6pt}{%
+\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
+\vskip4pt
+\linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
+\linecode{\{}%
+\linecode{\ \ \ \ \textcolor{kw}{long}\ i,\ n,\ mod\ =\ \textcolor{num}{10};}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ count\ =\ \textcolor{num}{0};}%
+\linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%ld}\textcolor{str}{"},\ \&n);}%
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 从}\ 1\ {\sffamily 开始枚举，包含右端点}\ n{\sffamily 。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{1};\ i\ <=\ n;\ i++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 位数增加时，模数也要扩大十倍。}\ */}}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (i\ ==\ mod)}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ mod\ *=\ \textcolor{num}{10};}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 对平方取余，截取与原数等长的末尾数字。}\ */}}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (i\ *\ i\ \%\ mod\ ==\ i)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (count\ >\ \textcolor{num}{0})}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{\ }\textcolor{str}{'});}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%ld}\textcolor{str}{"},\ i);}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ count++;}%
+\linecode{\ \ \ \ \ \ \ \ \}}%
+\linecode{\ \ \ \ \}}%
+\linecode{\ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\textbackslash{}n}\textcolor{str}{\%d}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"},\ count);}%
+\linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
+\linecode{\}}%
+}\par
+\clearpage
+\problem{a}{q}{15}{正整数分解质因数}{不明确}
+{\fontsize{10.8}{16.7}\selectfont
+{\sffamily\bfseries 思路}\quad 从 2 开始试除。每次整除后，先输出因子和乘号，再用商继续试除。较小的因子已经除尽，所以每次找到的因子都是质数。\par\smallskip
+{\sffamily\bfseries 注意/提示}\quad 当剩余的数等于当前因子时，把它留到循环结束后输出，避免末尾多出乘号。输入 1 时循环不执行，直接得到 {\ttfamily\color{ink}1=1}。\par\smallskip
+\inputrange{$1\leq n\leq 10^9$}}\smallskip{\bfseries 参考代码}\par
+\sourcebox{12.6pt}{%
+\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
+\vskip4pt
+\linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
+\linecode{\{}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ d,\ n;}%
+\linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&n);}%
+\linecode{\ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d=}\textcolor{str}{"},\ n);}%
+\vskip4pt
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 每次输出一个因子，保留最后一个因子单独输出。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{for}\ (d\ =\ \textcolor{num}{2};\ d\ <=\ n\ /\ d;\ d++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{while}\ (n\ >\ d\ \&\&\ n\ \%\ d\ ==\ \textcolor{num}{0})\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d*}\textcolor{str}{"},\ d);}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ n\ /=\ d;}%
+\linecode{\ \ \ \ \ \ \ \ \}}%
+\linecode{\ \ \ \ \}}%
+\linecode{\ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"},\ n);}%
+\linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
+\linecode{\}}%
+}\par
+\clearpage
+\problem{a}{q}{16}{用级数计算双曲余弦}{2024 年计算机}
+{\fontsize{10.8}{16.7}\selectfont
+{\sffamily\bfseries 思路}\quad 从 $t_0=1$ 开始。相邻两项的比值为 $x^2/[(2k-1)(2k)]$，用上一项就能算出下一项，无需分别计算幂和阶乘。\par\smallskip
+{\sffamily\bfseries 注意/提示}\quad 先判断当前项是否达到 $10^{-6}$，满足条件才累加并计算下一项。初始的 1 也由循环加入，因此累加和从 0 开始。\par\smallskip
+}\smallskip{\bfseries 参考代码}\par
+\sourcebox{12.6pt}{%
+\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
+\vskip4pt
+\linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
+\linecode{\{}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ k\ =\ \textcolor{num}{1};}%
+\linecode{\ \ \ \ \textcolor{kw}{double}\ x,\ term\ =\ \textcolor{num}{1.0},\ total\ =\ \textcolor{num}{0.0};}%
+\linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%lf}\textcolor{str}{"},\ \&x);}%
+\vskip4pt
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 当前项达到精度要求时才累加，再递推出下一项。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{while}\ (term\ >=\ \textcolor{num}{1e-6})\ \{}%
+\linecode{\ \ \ \ \ \ \ \ total\ +=\ term;}%
+\linecode{\ \ \ \ \ \ \ \ term\ *=\ (x\ /\ (\textcolor{num}{2}\ *\ k\ -\ \textcolor{num}{1}))\ *\ (x\ /\ (\textcolor{num}{2}\ *\ k));}%
+\linecode{\ \ \ \ \ \ \ \ k++;}%
+\linecode{\ \ \ \ \}}%
+\linecode{\ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%.5f}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"},\ total);}%
+\linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
+\linecode{\}}%
+}\par
+\clearpage
+\problem{a}{q}{17}{数字方阵：从外到内递增}{2025 年计算机}
+{\fontsize{10.8}{16.7}\selectfont
+{\sffamily\bfseries 思路}\quad 第 4 题的空格数只看行号。现在行号和列号都影响输出，先分别算到最近横边和竖边的距离，再取较小值。一个格子属于哪一圈，取决于它离最近的边有多远。位置 $(i,j)$ 到四条边的距离分别为 $i,j,n-1-i,n-1-j$。\par\smallskip
+{\sffamily\bfseries 注意/提示}\quad 记最短距离为 $d$。最外圈的 $d=0$，往内每走一圈就增加 1，因此该格应输出 $d+1$。\par\smallskip
+\inputrange{$1\leq n\leq 100$}}\smallskip{\bfseries 参考代码}\par
+\sourcebox{12.6pt}{%
+\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
+\vskip4pt
+\linecode{\textcolor{kw}{int}\ \textcolor{fn}{smaller}(\textcolor{kw}{int}\ a,\ \textcolor{kw}{int}\ b)}%
+\linecode{\{}%
+\linecode{\ \ \ \ \textcolor{kw}{if}\ (a\ <\ b)}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{return}\ a;}%
+\linecode{\ \ \ \ \textcolor{kw}{return}\ b;}%
+\linecode{\}}%
+\vskip4pt
+\linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
+\linecode{\{}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ i,\ j,\ n;}%
+\linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&n);}%
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 逐行生成方阵，无需保存整个矩阵。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ n;\ i++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 同一行的各个位置到最近横边的距离相同。}\ */}}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{int}\ row\ =\ \textcolor{fn}{smaller}(i,\ n\ -\ \textcolor{num}{1}\ -\ i);}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{0};\ j\ <\ n;\ j++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{int}\ col\ =\ \textcolor{fn}{smaller}(j,\ n\ -\ \textcolor{num}{1}\ -\ j);}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{int}\ depth\ =\ \textcolor{fn}{smaller}(row,\ col);}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (j\ >\ \textcolor{num}{0})\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{\ }\textcolor{str}{'});}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \}}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 最外层深度为}\ 0{\sffamily ，数值从}\ 1\ {\sffamily 开始。}\ */}}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ depth\ +\ \textcolor{num}{1});}%
+\linecode{\ \ \ \ \ \ \ \ \}}%
+\vskip4pt
+\linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{\textbackslash{}n}\textcolor{str}{'});}%
+\linecode{\ \ \ \ \}}%
+\vskip4pt
+\linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
+\linecode{\}}%
+}\par
+\clearpage
+\problem{a}{q}{18}{回型方阵：从内到外递增}{2025 年计算机}
+{\fontsize{10.8}{16.7}\selectfont
+{\sffamily\bfseries 思路}\quad 保留第 17 题的两个循环和 {\ttfamily\color{ink}depth} 的算法，只改最后输出的表达式。可以把两题的最外圈、最内圈分别代入检查。从外向内编号更方便。方阵共有 $\lceil n/2\rceil$ 层，最外层的值最大。每向内一层，数值减 1。\par\smallskip
+{\sffamily\bfseries 注意/提示}\quad 当 $n=6$ 时共有三层。中心四格到最近边界的距离均为 2，因此它们的值都是 $3-2=1$。\par\smallskip
+\inputrange{$1\leq n\leq 100$}}\smallskip{\bfseries 参考代码}\par
+\sourcebox{12.6pt}{%
+\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
+\vskip4pt
+\linecode{\textcolor{kw}{int}\ \textcolor{fn}{smaller}(\textcolor{kw}{int}\ a,\ \textcolor{kw}{int}\ b)}%
+\linecode{\{}%
+\linecode{\ \ \ \ \textcolor{kw}{if}\ (a\ <\ b)}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{return}\ a;}%
+\linecode{\ \ \ \ \textcolor{kw}{return}\ b;}%
+\linecode{\}}%
+\vskip4pt
+\linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
+\linecode{\{}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ i,\ j;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ n,\ layers;}%
+\linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&n);}%
+\linecode{\ \ \ \ layers\ =\ (n\ +\ \textcolor{num}{1})\ /\ \textcolor{num}{2};}%
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 从最外层向内，每深入一层数值减}\ 1{\sffamily 。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ n;\ i++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 同一行的各个位置到最近横边的距离相同。}\ */}}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{int}\ row\ =\ \textcolor{fn}{smaller}(i,\ n\ -\ \textcolor{num}{1}\ -\ i);}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{0};\ j\ <\ n;\ j++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{int}\ col\ =\ \textcolor{fn}{smaller}(j,\ n\ -\ \textcolor{num}{1}\ -\ j);}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{int}\ depth\ =\ \textcolor{fn}{smaller}(row,\ col);}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (j\ >\ \textcolor{num}{0})\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{\ }\textcolor{str}{'});}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \}}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 从最外层的数值减去深度。}\ */}}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ layers\ -\ depth);}%
+\linecode{\ \ \ \ \ \ \ \ \}}%
+\vskip4pt
+\linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{\textbackslash{}n}\textcolor{str}{'});}%
+\linecode{\ \ \ \ \}}%
+\vskip4pt
+\linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
+\linecode{\}}%
+}\par
+\clearpage
+\problem{a}{q}{19}{矩阵对角线求和}{2025 年微电子}
+{\fontsize{10.8}{16.7}\selectfont
+{\sffamily\bfseries 思路}\quad 下标从 0 开始。第 $i$ 行的主对角线元素在第 $i$ 列，副对角线元素在第 $2-i$ 列。两个函数分别遍历三行，累加对应的元素。\par\smallskip
+{\sffamily\bfseries 注意/提示}\quad 本题要求两个独立的和，中心元素在每个和中各出现一次。第 9 题求的是两条对角线的总和，中心元素只计一次。\par\smallskip
+}\smallskip{\bfseries 参考代码}\par
+\sourcebox{11.4pt}{%
+\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
+\vskip4pt
+\linecode{\textcolor{kw}{int}\ \textcolor{fn}{diagonalSum}(\textcolor{kw}{int}\ matrix[\textcolor{num}{3}][\textcolor{num}{3}])}%
+\linecode{\{}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ s\ =\ \textcolor{num}{0};}%
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 主对角线的行、列下标相等。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ \textcolor{num}{3};\ i++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ s\ +=\ matrix[i][i];}%
+\linecode{\ \ \ \ \}}%
+\vskip4pt
+\linecode{\ \ \ \ \textcolor{kw}{return}\ s;}%
+\linecode{\}}%
+\vskip4pt
+\linecode{\textcolor{kw}{int}\ \textcolor{fn}{AntidiagonalSum}(\textcolor{kw}{int}\ matrix[\textcolor{num}{3}][\textcolor{num}{3}])}%
+\linecode{\{}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ s\ =\ \textcolor{num}{0};}%
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 副对角线的行、列下标之和是}\ 2{\sffamily 。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ \textcolor{num}{3};\ i++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ s\ +=\ matrix[i][\textcolor{num}{2}\ -\ i];}%
+\linecode{\ \ \ \ \}}%
+\vskip4pt
+\linecode{\ \ \ \ \textcolor{kw}{return}\ s;}%
+\linecode{\}}%
+\vskip4pt
+\linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
+\linecode{\{}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ i,\ j;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ a[\textcolor{num}{3}][\textcolor{num}{3}];}%
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 逐行读入矩阵，供两个求和函数分别使用。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ \textcolor{num}{3};\ i++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{0};\ j\ <\ \textcolor{num}{3};\ j++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&a[i][j]);}%
+\linecode{\ \ \ \ \ \ \ \ \}}%
+\linecode{\ \ \ \ \}}%
+\vskip4pt
+\linecode{\ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d\ \%d}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"},\ \textcolor{fn}{diagonalSum}(a),\ \textcolor{fn}{AntidiagonalSum}(a));}%
+\linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
+\linecode{\}}%
+}\par
+\clearpage
+\problem{a}{q}{20}{匹配最接近的字符}{2024 年计算机}
+{\fontsize{10.8}{16.7}\selectfont
+{\sffamily\bfseries 思路}\quad 对第一串的每个字符，依次计算它与第二串各字符的编码差的绝对值。记录最小距离和对应下标，扫描结束后输出该下标处的字符。\par\smallskip
+{\sffamily\bfseries 注意/提示}\quad 第二串为 {\ttfamily\color{ink}ac} 时，{\ttfamily\color{ink}b} 到两个字符的距离都是 1，因此距离相等也要更新下标，最终选中 {\ttfamily\color{ink}c}。{\ttfamily\color{ink}strcspn} 用于定位行尾换行符，普通空格仍参与匹配。\par\smallskip
+}\smallskip{\bfseries 参考代码}\par
+\sourcebox{12.6pt}{%
+\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
+\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<string.h>}}%
+\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdlib.h>}}%
+\vskip4pt
+\linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
+\linecode{\{}%
+\linecode{\ \ \ \ \textcolor{kw}{char}\ a[\textcolor{num}{1026}],\ b[\textcolor{num}{1026}];}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ i,\ j,\ best,\ diff,\ minDiff;}%
+\vskip4pt
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 去掉行尾换行符，保留参与匹配的空格。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{if}\ (!\textcolor{fn}{fgets}(a,\ \textcolor{kw}{sizeof}(a),\ stdin)\ ||\ !\textcolor{fn}{fgets}(b,\ \textcolor{kw}{sizeof}(b),\ stdin))}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
+\linecode{\ \ \ \ a[\textcolor{fn}{strcspn}(a,\ \textcolor{str}{"}\textcolor{str}{\textbackslash{}r}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"})]\ =\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};}%
+\linecode{\ \ \ \ b[\textcolor{fn}{strcspn}(b,\ \textcolor{str}{"}\textcolor{str}{\textbackslash{}r}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"})]\ =\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};}%
+\vskip4pt
+\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ a[i]\ !=\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};\ i++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ best\ =\ \textcolor{num}{0};}%
+\linecode{\ \ \ \ \ \ \ \ minDiff\ =\ \textcolor{fn}{abs}(a[i]\ -\ b[\textcolor{num}{0}]);}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{1};\ b[j]\ !=\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};\ j++)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ diff\ =\ \textcolor{fn}{abs}(a[i]\ -\ b[j]);}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 相等时也更新，保留最后一个候选。}\ */}}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (diff\ <=\ minDiff)\ \{}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ minDiff\ =\ diff;}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ best\ =\ j;}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ \}}%
 \linecode{\ \ \ \ \ \ \ \ \}}%
-\vskip4pt
-\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 输出本轮选中的字符}\ */}}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{putchar}(b[best]);}%
 \linecode{\ \ \ \ \}}%
-\vskip4pt
 \linecode{\ \ \ \ \textcolor{fn}{putchar}(\textcolor{str}{'}\textcolor{str}{\textbackslash{}n}\textcolor{str}{'});}%
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-%
-\clearpage\problem{a}{q}{21}{数组保序去重}{2026 年微电子}
+\clearpage
+\problem{a}{q}{21}{数组保序去重}{2026 年微电子}
 {\fontsize{10.8}{16.7}\selectfont
 {\sffamily\bfseries 思路}\quad 保留首次出现的顺序后，目标数组未必有序，因此直接从头查找。设 $k$ 为已保留元素的个数。每读到一个数，只在目标数组的前 $k$ 个位置中查找。若没有找到，就把它写到下标 $k$ 处，再将 $k$ 加 1。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 只有第一次遇到某个数才会追加它，已有元素的位置始终不变。所有数都不同时，比较次数最多，为 $n(n-1)/2$。\par\smallskip
 \inputrange{$1\leq n\leq 1000$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{deduplicate}(\textcolor{kw}{const}\ \textcolor{kw}{int}\ *src,\ \textcolor{kw}{int}\ n,\ \textcolor{kw}{int}\ *dst)}%
@@ -1837,13 +1768,13 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{22}{十进制转十六进制}{2026 年自动化}
+\clearpage
+\problem{a}{q}{22}{十进制转十六进制}{2026 年自动化}
 {\fontsize{10.8}{16.7}\selectfont
 {\sffamily\bfseries 思路}\quad 用 {\ttfamily\color{ink}n\ =\ n\ *\ 16\ +\ d} 读入一位十六进制数。反过来，{\ttfamily\color{ink}n\ \%\ 16} 取回这一位，{\ttfamily\color{ink}n\ /\ 16} 去掉这一位。每次除以 16，余数给出当前最低位。用余数作下标查询数码表，然后逆序写入输出数组。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 输入 0 时也要输出一个字符。使用先执行再判断的循环，可保证至少取一次余数。末尾再写入字符串结束符。\par\smallskip
 \inputrange{$0\leq n\leq 10^9$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{void}\ \textcolor{fn}{convert}(\textcolor{kw}{int}\ n,\ \textcolor{kw}{char}\ *out)}%
@@ -1874,13 +1805,13 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{23}{任意进制转换}{2026 年微电子}
+\clearpage
+\problem{a}{q}{23}{任意进制转换}{2026 年微电子}
 {\fontsize{10.8}{16.7}\selectfont
 {\sffamily\bfseries 思路}\quad 从第 22 题出发，把取余和整除里的 16 同时换成目标进制。若只改其中一处，下一轮的商和余数就对不上了。对任意基数 $b$，把 $n$ 写成 $n=bq+r$，其中 $0\leq r<b$。余数 $r$ 是最低位，商 $q$ 是去掉这一位后剩余的数。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 将 26 转成二进制，依次得到余数 0、1、0、1、1。倒过来读就是 11010。\par\smallskip
 \inputrange{$1\leq n\leq 10^9$，$2\leq \mathrm{base}\leq 16$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{void}\ \textcolor{fn}{ConvertToBase}(\textcolor{kw}{int}\ n,\ \textcolor{kw}{int}\ base,\ \textcolor{kw}{char}\ *result)}%
@@ -1911,15 +1842,16 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{24}{字符串移位加密}{2025 年计算机}
+\clearpage
+\problem{a}{q}{24}{字符串移位加密}{2025 年计算机}
 {\fontsize{10.8}{16.7}\selectfont
 {\sffamily\bfseries 思路}\quad 通过字母与 {\ttfamily\color{ink}'A'} 或 {\ttfamily\color{ink}'a'} 的差计算位置。这里仍然保留大小写，移动的距离由密钥字母给出。密钥长度为 $m$ 时，明文第 $i$ 个字母对应原密钥下标 $m-1-(i\bmod m)$。直接计算下标，就不用额外保存倒序密钥。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 先减去 A 或 a 得到从 0 开始的编号，加上偏移量后对 26 取余，再加回原来的基准字符。\par\smallskip
 }\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<string.h>}}%
+\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<ctype.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
 \linecode{\{}%
@@ -1928,7 +1860,8 @@
 \linecode{\ \ \ \ \textcolor{kw}{char}\ key[\textcolor{num}{1025}];}%
 \linecode{\ \ \ \ \textcolor{kw}{int}\ len;}%
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 分别读入明文和密钥。}\ */}}%
-\linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%1024s\%1024s}\textcolor{str}{"},\ s,\ key);}%
+\linecode{\ \ \ \ \textcolor{kw}{if}\ (\textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%1024s\%1024s}\textcolor{str}{"},\ s,\ key)\ !=\ \textcolor{num}{2})}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\ \ \ \ len\ =\ (\textcolor{kw}{int})\ \textcolor{fn}{strlen}(key);}%
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 明文从左到右处理，密钥按反向顺序循环。}\ */}}%
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ s[i]\ !=\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};\ i++)\ \{}%
@@ -1936,15 +1869,8 @@
 \linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{char}\ k\ =\ key[(len\ -\ \textcolor{num}{1})\ -\ (i\ \%\ len)];}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{int}\ shift;}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{char}\ base;}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (k\ >=\ \textcolor{str}{'}\textcolor{str}{A}\textcolor{str}{'}\ \&\&\ k\ <=\ \textcolor{str}{'}\textcolor{str}{Z}\textcolor{str}{'})}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ shift\ =\ k\ -\ \textcolor{str}{'}\textcolor{str}{A}\textcolor{str}{'};}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{else}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ shift\ =\ k\ -\ \textcolor{str}{'}\textcolor{str}{a}\textcolor{str}{'};}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (s[i]\ >=\ \textcolor{str}{'}\textcolor{str}{A}\textcolor{str}{'}\ \&\&\ s[i]\ <=\ \textcolor{str}{'}\textcolor{str}{Z}\textcolor{str}{'})}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ base\ =\ \textcolor{str}{'}\textcolor{str}{A}\textcolor{str}{'};}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{else}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ base\ =\ \textcolor{str}{'}\textcolor{str}{a}\textcolor{str}{'};}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 以原字母的大小写为基准，越过末尾后绕回开头。}\ */}}%
+\linecode{\ \ \ \ \ \ \ \ shift\ =\ \textcolor{fn}{toupper}((\textcolor{kw}{unsigned}\ \textcolor{kw}{char})k)\ -\ \textcolor{str}{'}\textcolor{str}{A}\textcolor{str}{'};}%
+\linecode{\ \ \ \ \ \ \ \ base\ =\ \textcolor{fn}{isupper}((\textcolor{kw}{unsigned}\ \textcolor{kw}{char})s[i])\ ?\ \textcolor{str}{'}\textcolor{str}{A}\textcolor{str}{'}\ :\ \textcolor{str}{'}\textcolor{str}{a}\textcolor{str}{'};}%
 \linecode{\ \ \ \ \ \ \ \ s[i]\ =\ base\ +\ (s[i]\ -\ base\ +\ shift)\ \%\ \textcolor{num}{26};}%
 \linecode{\ \ \ \ \}}%
 \vskip4pt
@@ -1952,13 +1878,13 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{25}{分段翻转字符串}{2026 年计算机}
+\clearpage
+\problem{a}{q}{25}{分段翻转字符串}{2026 年计算机}
 {\fontsize{10.8}{16.7}\selectfont
 {\sffamily\bfseries 思路}\quad 用临时变量交换字符。这里每交换一次，就把左右两个下标各向中间挪一位。设字符串长度为 $L$。从下标 0 开始，每次取 $n$ 个字符，成对交换这一段的首尾字符，直到两端相遇或交错。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 只有段首下标 $i$ 满足 $i+n\leq L$ 时才翻转。对 abcdefg 每三个字符分一段，结果是 cba、fed 和原样保留的 g。\par\smallskip
 \inputrange{$1\leq n\leq 1024$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<string.h>}}%
 \vskip4pt
@@ -1987,13 +1913,13 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{26}{区间最小值替换}{2026 年计算机}
+\clearpage
+\problem{a}{q}{26}{区间最小值替换}{2026 年计算机}
 {\fontsize{10.8}{16.7}\selectfont
 {\sffamily\bfseries 思路}\quad 先用第 12 题的方法在指定范围内找最小值，再移动后面的元素。这里左移后无需把移出的数接回末尾。先把题目中的起点减 1，转成数组下标。求出窗口内的最小值并写回起点，接着把窗口右侧的元素依次向左移动 $t-1$ 位。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 每次读取的位置都在写入位置的右侧或与它重合，不会读到被覆盖的数据。最后 $t-1$ 个位置保持原值，数组长度不变。\par\smallskip
 \inputrange{$1\leq n\leq 100$，且 $s+t-1\leq n$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{void}\ \textcolor{fn}{replace}(\textcolor{kw}{int}\ a[],\ \textcolor{kw}{int}\ n,\ \textcolor{kw}{int}\ s,\ \textcolor{kw}{int}\ t)}%
@@ -2005,7 +1931,7 @@
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ a[s]\ =\ a[i];}%
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 后续元素左移，未覆盖的尾部保持原样。}\ */}}%
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ s\ +\ \textcolor{num}{1};\ i\ <=\ n\ -\ t;\ i++)}%
-\linecode{\ \ \ \ \ \ \ \ a[i]\ =\ a[i+t\textcolor{num}{-1}];}%
+\linecode{\ \ \ \ \ \ \ \ a[i]\ =\ a[i\ +\ t\ -\ \textcolor{num}{1}];}%
 \linecode{\}}%
 \vskip4pt
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
@@ -2014,6 +1940,7 @@
 \linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d\%d\%d}\textcolor{str}{"},\ \&n,\ \&s,\ \&t);}%
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ n;\ i++)}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&a[i]);}%
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 题目从}\ 1\ {\sffamily 编号，函数内部从}\ 0\ {\sffamily 编号。}\ */}}%
 \linecode{\ \ \ \ \textcolor{fn}{replace}(a,\ n,\ s\ -\ \textcolor{num}{1},\ t);}%
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 数组长度不变，仍输出全部}\ n\ {\sffamily 个元素。}\ */}}%
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ n;\ i++)\ \{}%
@@ -2025,18 +1952,19 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{27}{四角相同的正方形}{2026 年计算机}
+\clearpage
+\problem{a}{q}{27}{四角相同的正方形}{2026 年计算机}
 {\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 第 9 题用行列关系定位对角线。这里固定一个角，向下和向右走相同步数，就能定位正方形的另外三个角。固定左上角 $(i,j)$，再枚举两角之间的下标差 $d$。另外三个角是 $(i+d,j)$、$(i,j+d)$ 和 $(i+d,j+d)$，只需比较这四个位置。\par\smallskip
+{\sffamily\bfseries 思路}\quad 枚举左上角 $(i,j)$ 和两角之间的下标差 $d$。其余三个角为 $(i+d,j)$、$(i,j+d)$ 和 $(i+d,j+d)$。四个角的数字相同就计数一次。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad $d$ 从 1 开始。对于全相同的 $3\times4$ 矩阵，边长为 2 的有 6 个，边长为 3 的有 2 个，共 8 个。\par\smallskip
 \inputrange{$1\leq n,m\leq 100$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
 \linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ a[\textcolor{num}{100}][\textcolor{num}{100}],\ n,\ m,\ i,\ j,\ d,\ x,\ count\ =\ \textcolor{num}{0};}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ a[\textcolor{num}{100}][\textcolor{num}{100}];}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ n,\ m,\ i,\ j,\ d,\ x,\ count\ =\ \textcolor{num}{0};}%
 \linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d\%d}\textcolor{str}{"},\ \&n,\ \&m);}%
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 保存矩阵，方便按下标访问四个角。}\ */}}%
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ n;\ i++)}%
@@ -2056,53 +1984,39 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{28}{数字与字母的转换}{不明确}
+\clearpage
+\problem{a}{q}{28}{数字与字母的转换}{不明确}
 {\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 第 7 题从个位开始拆数，这道题却要从最高位开始配对。先把拆出的各位倒过来存，再按“十位 × 10 + 个位”拼成两位数。用 {\ttfamily\color{ink}tmp} 存从个位开始拆出的数字，再逆序复制到 {\ttfamily\color{ink}digits}。若当前两位组成的数不超过 25，就一起转换。否则只转换第一位，第二位留给下一轮。\par\smallskip
+{\sffamily\bfseries 思路}\quad 把整数从个位开始拆入数组，再从数组末端向前读。每次先取一位，若还有下一位，就尝试拼成两位数。拼出的值不超过 25 才取走第二位。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 处理 1005 时，先取 10，得到 K。剩下的 05 按数值 5 处理，得到 F。因此输出 {\ttfamily\color{ink}KF}。\par\smallskip
 }\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.1pt}{%
+\sourcebox{11.4pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{void}\ \textcolor{fn}{DigiTran}(\textcolor{kw}{int}\ k,\ \textcolor{kw}{char}\ res[])}%
 \linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ tmp[\textcolor{num}{32}];}%
 \linecode{\ \ \ \ \textcolor{kw}{int}\ digits[\textcolor{num}{32}];}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ len\ =\ \textcolor{num}{0};}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ i,\ used\ =\ \textcolor{num}{0};}%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 先把每一位从右到左拆出来，再倒过来放进}\ digits\ {\sffamily 数组。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ len\ =\ \textcolor{num}{0},\ used\ =\ \textcolor{num}{0},\ value,\ pair;}%
+\vskip4pt
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 个位先入数组，最高位最后存入。输入}\ 0\ {\sffamily 也要存一位。}\ */}}%
 \linecode{\ \ \ \ \textcolor{kw}{do}\ \{}%
-\linecode{\ \ \ \ \ \ \ \ tmp[len]\ =\ k\ \%\ \textcolor{num}{10};}%
-\linecode{\ \ \ \ \ \ \ \ len++;}%
+\linecode{\ \ \ \ \ \ \ \ digits[len++]\ =\ k\ \%\ \textcolor{num}{10};}%
 \linecode{\ \ \ \ \ \ \ \ k\ /=\ \textcolor{num}{10};}%
 \linecode{\ \ \ \ \}\ \textcolor{kw}{while}\ (k\ >\ \textcolor{num}{0});}%
-\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ len;\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ digits[i]\ =\ tmp[len\ -\ \textcolor{num}{1}\ -\ i];}%
-\linecode{\ \ \ \ \}}%
 \vskip4pt
-}\par
-
-\clearpage{\bfseries\large 28　数字与字母的转换（续）}\par\medskip
-\sourcebox{12.4pt}{%
-\linecode{\ \ \ \ i\ =\ \textcolor{num}{0};}%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 从最高位依次处理尚未转换的数字。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{while}\ (i\ <\ len)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{int}\ value\ =\ digits[i];}%
-\linecode{\ \ \ \ \ \ \ \ i++;}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 还有下一位时才尝试组成两位数。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (i\ <\ len)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{int}\ pair\ =\ value\ *\ \textcolor{num}{10}\ +\ digits[i];}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 两位数能映射到字母时优先消耗两位。}\ */}}%
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 从数组末端取数，}len\ {\sffamily 表示还剩多少位。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{while}\ (len\ >\ \textcolor{num}{0})\ \{}%
+\linecode{\ \ \ \ \ \ \ \ len--;}%
+\linecode{\ \ \ \ \ \ \ \ value\ =\ digits[len];}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (len\ >\ \textcolor{num}{0})\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ pair\ =\ value\ *\ \textcolor{num}{10}\ +\ digits[len\ -\ \textcolor{num}{1}];}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (pair\ <=\ \textcolor{num}{25})\ \{}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ value\ =\ pair;}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ i++;}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ len--;}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ \}}%
 \linecode{\ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \ \ \ \ res[used]\ =\ \textcolor{str}{'}\textcolor{str}{A}\textcolor{str}{'}\ +\ value;}%
-\linecode{\ \ \ \ \ \ \ \ used++;}%
+\linecode{\ \ \ \ \ \ \ \ res[used++]\ =\ \textcolor{str}{'}\textcolor{str}{A}\textcolor{str}{'}\ +\ value;}%
 \linecode{\ \ \ \ \}}%
-\vskip4pt
 \linecode{\ \ \ \ res[used]\ =\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};}%
 \linecode{\}}%
 \vskip4pt
@@ -2111,7 +2025,7 @@
 \linecode{\ \ \ \ \textcolor{kw}{int}\ k;}%
 \linecode{\ \ \ \ \textcolor{kw}{char}\ res[\textcolor{num}{32}];}%
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 逐个读取整数并调用转换函数。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{while}\ ((\textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&k)\ ==\ \textcolor{num}{1})\ \&\&\ (k\ !=\ (\textcolor{num}{-1})))\ \{}%
+\linecode{\ \ \ \ \textcolor{kw}{while}\ (\textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&k)\ ==\ \textcolor{num}{1}\ \&\&\ k\ !=\ \textcolor{num}{-1})\ \{}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{DigiTran}(k,\ res);}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%s\ }\textcolor{str}{"},\ res);}%
 \linecode{\ \ \ \ \}}%
@@ -2120,15 +2034,16 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{29}{含空格的字符串移位}{2025 年计算机}
+\clearpage
+\problem{a}{q}{29}{含空格的字符串移位}{2025 年计算机}
 {\fontsize{10.8}{16.7}\selectfont
 {\sffamily\bfseries 思路}\quad 第 24 题的明文全是字母，可以共用一个下标。这里密钥顺序改为正向，还要让非字母跳过密钥。文本下标记录已经读过多少个字符，模式下标记录已经处理多少个字母。遇到标点或空格时，只移动文本下标。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 用 bD 处理 E\#q 时，E 向后移一位到 F，井号原样保留，q 使用 D 对应的偏移量 3 得到 t。\par\smallskip
 }\smallskip{\bfseries 参考代码}\par
-\sourcebox{11.2pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<string.h>}}%
+\linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<ctype.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
 \linecode{\{}%
@@ -2137,12 +2052,7 @@
 \linecode{\ \ \ \ \textcolor{kw}{char}\ key[\textcolor{num}{1025}];}%
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 文本含空格，先读整行并去掉换行符，再读取模式串。}\ */}}%
 \linecode{\ \ \ \ \textcolor{fn}{fgets}(s,\ \textcolor{kw}{sizeof}(s),\ stdin);}%
-\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ s[i]\ !=\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (s[i]\ ==\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}r}\textcolor{str}{'}\ ||\ s[i]\ ==\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}n}\textcolor{str}{'})\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ s[i]\ =\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{break};}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \}}%
+\linecode{\ \ \ \ s[\textcolor{fn}{strcspn}(s,\ \textcolor{str}{"}\textcolor{str}{\textbackslash{}r}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"})]\ =\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};}%
 \linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%1024s}\textcolor{str}{"},\ key);}%
 \linecode{\ \ \ \ len\ =\ (\textcolor{kw}{int})\ \textcolor{fn}{strlen}(key);}%
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 逐字符扫描原文，原地写回转换结果。}\ */}}%
@@ -2151,18 +2061,12 @@
 \linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{char}\ k;}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{int}\ shift,\ base;}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 不是英文字母就原样保留，不消耗模式串的位置。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (!((c\ >=\ \textcolor{str}{'}\textcolor{str}{A}\textcolor{str}{'}\ \&\&\ c\ <=\ \textcolor{str}{'}\textcolor{str}{Z}\textcolor{str}{'})\ ||\ (c\ >=\ \textcolor{str}{'}\textcolor{str}{a}\textcolor{str}{'}\ \&\&\ c\ <=\ \textcolor{str}{'}\textcolor{str}{z}\textcolor{str}{'})))\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (!\textcolor{fn}{isalpha}((\textcolor{kw}{unsigned}\ \textcolor{kw}{char})c))\ \{}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{continue};}%
 \linecode{\ \ \ \ \ \ \ \ \}}%
 \linecode{\ \ \ \ \ \ \ \ k\ =\ key[used\ \%\ len];}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (k\ >=\ \textcolor{str}{'}\textcolor{str}{A}\textcolor{str}{'}\ \&\&\ k\ <=\ \textcolor{str}{'}\textcolor{str}{Z}\textcolor{str}{'})}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ shift\ =\ k\ -\ \textcolor{str}{'}\textcolor{str}{A}\textcolor{str}{'};}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{else}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ shift\ =\ k\ -\ \textcolor{str}{'}\textcolor{str}{a}\textcolor{str}{'};}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (c\ >=\ \textcolor{str}{'}\textcolor{str}{A}\textcolor{str}{'}\ \&\&\ c\ <=\ \textcolor{str}{'}\textcolor{str}{Z}\textcolor{str}{'})}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ base\ =\ \textcolor{str}{'}\textcolor{str}{A}\textcolor{str}{'};}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{else}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ base\ =\ \textcolor{str}{'}\textcolor{str}{a}\textcolor{str}{'};}%
+\linecode{\ \ \ \ \ \ \ \ shift\ =\ \textcolor{fn}{toupper}((\textcolor{kw}{unsigned}\ \textcolor{kw}{char})k)\ -\ \textcolor{str}{'}\textcolor{str}{A}\textcolor{str}{'};}%
+\linecode{\ \ \ \ \ \ \ \ base\ =\ \textcolor{fn}{isupper}((\textcolor{kw}{unsigned}\ \textcolor{kw}{char})s[i])\ ?\ \textcolor{str}{'}\textcolor{str}{A}\textcolor{str}{'}\ :\ \textcolor{str}{'}\textcolor{str}{a}\textcolor{str}{'};}%
 \linecode{\ \ \ \ \ \ \ \ s[i]\ =\ base\ +\ (c\ -\ base\ +\ shift)\ \%\ \textcolor{num}{26};}%
 \linecode{\ \ \ \ \ \ \ \ used++;}%
 \linecode{\ \ \ \ \}}%
@@ -2171,13 +2075,13 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{30}{含控制标记的字符串读取与处理}{2026 年自动化}
+\clearpage
+\problem{a}{q}{30}{含控制标记的字符串读取与处理}{2026 年自动化}
 {\fontsize{10.8}{16.7}\selectfont
 {\sffamily\bfseries 思路}\quad {\ttfamily\color{ink}strncmp} 返回 0 表示指定长度内的字符相同。{\ttfamily\color{ink}[STOP]} 长 6 个字符，{\ttfamily\color{ink}[CLEAR]} 长 7 个字符，方括号也要计算在内。{\ttfamily\color{ink}i} 是下一次要读的下标，{\ttfamily\color{ink}len} 是已写入的字符数。普通字符写入 {\ttfamily\color{ink}output[len]} 后，两者各加 1。遇到 {\ttfamily\color{ink}[CLEAR]} 就把 {\ttfamily\color{ink}len} 置零，{\ttfamily\color{ink}i} 加 7。遇到 {\ttfamily\color{ink}[STOP]} 就退出循环。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 循环结束后写入 {\ttfamily\color{ink}output[len]\ =\ '\textbackslash{}0';}。即使旧内容更长，结束符之后的字符也不会被输出。若有多个清空标记，以最后一次生效的清空操作为准。用 {\ttfamily\color{ink}ab[CLEAR]X[STOP]Y} 跟一遍。读完 {\ttfamily\color{ink}ab} 时 {\ttfamily\color{ink}len} 为 2，读完 {\ttfamily\color{ink}[CLEAR]} 时变为 0。接着 {\ttfamily\color{ink}X} 覆盖原来的 {\ttfamily\color{ink}a}，结束符覆盖原来的 {\ttfamily\color{ink}b}，最后只输出 {\ttfamily\color{ink}X}。\par\smallskip
 }\smallskip{\bfseries 参考代码}\par
-\sourcebox{11.2pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<string.h>}}%
 \vskip4pt
@@ -2205,29 +2109,23 @@
 \vskip4pt
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
 \linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
 \linecode{\ \ \ \ \textcolor{kw}{char}\ text[\textcolor{num}{1024}],\ output[\textcolor{num}{1024}];}%
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 整行读入，只去除换行符，保留普通空格。}\ */}}%
 \linecode{\ \ \ \ \textcolor{kw}{if}\ (\textcolor{fn}{fgets}(text,\ \textcolor{kw}{sizeof}(text),\ stdin)\ !=\ NULL)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ text[i]\ !=\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (text[i]\ ==\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}r}\textcolor{str}{'}\ ||\ text[i]\ ==\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}n}\textcolor{str}{'})\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ text[i]\ =\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{break};}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
+\linecode{\ \ \ \ \ \ \ \ text[\textcolor{fn}{strcspn}(text,\ \textcolor{str}{"}\textcolor{str}{\textbackslash{}r}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"})]\ =\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{process\_text}(text,\ output);}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{puts}(output);}%
 \linecode{\ \ \ \ \}}%
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{31}{围圈报数}{不明确}
+\clearpage
+\problem{a}{q}{31}{围圈报数}{不明确}
 {\fontsize{10.8}{16.7}\selectfont
 {\sffamily\bfseries 思路}\quad 用 {\ttfamily\color{ink}a[i]} 记录第 {\ttfamily\color{ink}i\ +\ 1} 个人的状态。1 表示仍在圈内，0 表示已退出。每走到一个仍在圈内的位置才报数，报到 3 时标记退出并把计数器清零。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 例如 5 人围圈，先退出 3 号，随后 4、5、1 号依次报 1、2、3。下标从 4 回到 0 时，报数仍要接着数。最后留下的位置若为 $i$，输出 $i+1$。若只求最后的编号，可从 1 人时的下标 {\ttfamily\color{ink}ans\ =\ 0} 出发，人数 {\ttfamily\color{ink}i} 从 2 增至 {\ttfamily\color{ink}n}，每次执行 {\ttfamily\color{ink}ans\ =\ (ans\ +\ 3)\ \%\ i;}。最后输出 {\ttfamily\color{ink}ans\ +\ 1}。\par\smallskip
 \inputrange{$1\leq n\leq 99$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.7pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
@@ -2261,14 +2159,13 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-%
-\clearpage\problem{a}{q}{32}{统计单词并找最长词}{2025 年微电子}
+\clearpage
+\problem{a}{q}{32}{统计单词并找最长词}{2025 年微电子}
 {\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 从非字母进入字母时才增加计数，因而连续多个分隔符不会产生空单词。找最长单词时，记录每个词的起点和长度。\par\smallskip
-{\sffamily\bfseries 注意/提示}\quad 只在新单词严格更长时更新结果。例如 red 和 sky 都有三个字母，先读到的 red 会被保留。可用 {\ttfamily\color{ink}isalpha((unsigned\ char)c)} 判断字母。若用 {\ttfamily\color{ink}memcpy(longest,\ str\ +\ start,\ len)} 复制单词，还需要手动补上 {\ttfamily\color{ink}longest[len]\ =\ '\textbackslash{}0';}。\par\smallskip
+{\sffamily\bfseries 思路}\quad 计数时只在进入一个新单词时加 1。寻找最长词时，依次记下每个词的起点和长度，遇到更长的词就更新记录。整行扫描结束后只复制一次。\par\smallskip
+{\sffamily\bfseries 注意/提示}\quad 长度相同时保留先出现的单词。若没有单词，最长长度保持为 0，直接在输出数组开头写入结束符。\par\smallskip
 }\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.1pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{isLetter}(\textcolor{kw}{char}\ c)}%
@@ -2298,39 +2195,30 @@
 \linecode{\}}%
 \vskip4pt
 }\par
-
 \clearpage{\bfseries\large 32　统计单词并找最长词（续）}\par\medskip
-\sourcebox{12.4pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{void}\ \textcolor{fn}{thelongestword}(\textcolor{kw}{char}\ *str,\ \textcolor{kw}{char}\ *longest)}%
 \linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ i\ =\ \textcolor{num}{0};}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ j;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ best\ =\ \textcolor{num}{0};}%
-\linecode{\ \ \ \ longest[\textcolor{num}{0}]\ =\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};}%
-\linecode{\ \ \ \ \textcolor{kw}{while}\ (str[i]\ !=\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'})\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{int}\ start;}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{int}\ len;}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 跳过分隔符，定位单词起点。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (!\textcolor{fn}{isLetter}(str[i]))\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ i++;}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{continue};}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \ \ \ \ start\ =\ i;}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 连续读完字母，得到这个单词的长度。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{while}\ (\textcolor{fn}{isLetter}(str[i]))\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ i++;}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ i\ =\ \textcolor{num}{0},\ start,\ bestStart\ =\ \textcolor{num}{0},\ bestLen\ =\ \textcolor{num}{0};}%
 \vskip4pt
-\linecode{\ \ \ \ \ \ \ \ len\ =\ i\ -\ start;}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 只在更长时更新，相同长度保留前者。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (len\ >\ best)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{0};\ j\ <\ len;\ j++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ longest[j]\ =\ str[start\ +\ j];}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ longest[len]\ =\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ best\ =\ len;}%
+\linecode{\ \ \ \ \textcolor{kw}{while}\ (str[i]\ !=\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'})\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{while}\ (str[i]\ !=\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'}\ \&\&\ !\textcolor{fn}{isLetter}(str[i]))}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ i++;}%
+\linecode{\ \ \ \ \ \ \ \ start\ =\ i;}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{while}\ (\textcolor{fn}{isLetter}(str[i]))}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ i++;}%
+\vskip4pt
+\linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 同长时保留先出现的单词。}\ */}}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (i\ -\ start\ >\ bestLen)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ bestStart\ =\ start;}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ bestLen\ =\ i\ -\ start;}%
 \linecode{\ \ \ \ \ \ \ \ \}}%
 \linecode{\ \ \ \ \}}%
+\vskip4pt
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 扫描结束后只复制一次。没有单词时得到空串。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ bestLen;\ i++)}%
+\linecode{\ \ \ \ \ \ \ \ longest[i]\ =\ str[bestStart\ +\ i];}%
+\linecode{\ \ \ \ longest[bestLen]\ =\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};}%
 \linecode{\}}%
 \vskip4pt
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
@@ -2343,14 +2231,13 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-%
-\clearpage\problem{a}{q}{33}{逆序第 n 个单词}{2024 年计算机}
+\clearpage
+\problem{a}{q}{33}{逆序第 n 个单词}{2024 年计算机}
 {\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 用第 32 题的办法找词首，再按第 25 题的办法逆序。注意这里按空格分词，分隔条件要随题面改变。先找到第 $n$ 个单词的起始下标，把这个词复制到临时数组，在临时数组中逆序，再把字母写回原位置。\par\smallskip
+{\sffamily\bfseries 思路}\quad 跳过连续空格，找到第 $n$ 个单词，将它复制到临时数组并返回起点。用第 25 题的首尾交换法逆序，再从原起点写回。这里按空格分词，标点也可能属于单词。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 逆序不改变单词长度，后面的内容无需移动。写回时不能复制字符串结束符，否则原句会在该词之后被截断。\par\smallskip
 \inputrange{$1\leq n\leq 1024$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{11.6pt}{%
+\sourcebox{11.4pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<string.h>}}%
 \vskip4pt
@@ -2390,13 +2277,12 @@
 \linecode{\}}%
 \vskip4pt
 }\par
-
 \clearpage{\bfseries\large 33　逆序第 n 个单词（续）}\par\medskip
-\sourcebox{12.4pt}{%
+\sourcebox{11.4pt}{%
 \linecode{\textcolor{kw}{void}\ \textcolor{fn}{rev}(\textcolor{kw}{char}\ m[])}%
 \linecode{\{}%
 \linecode{\ \ \ \ \textcolor{kw}{int}\ left;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ right\ =\ ((\textcolor{kw}{int})\ \textcolor{fn}{strlen}(m))\ -\ \textcolor{num}{1};}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ right\ =\ (\textcolor{kw}{int})\textcolor{fn}{strlen}(m)\ -\ \textcolor{num}{1};}%
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 从两端向中间交换字符。}\ */}}%
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (left\ =\ \textcolor{num}{0};\ left\ <\ right;\ left++,\ right--)\ \{}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{char}\ temp\ =\ m[left];}%
@@ -2418,14 +2304,9 @@
 \linecode{\{}%
 \linecode{\ \ \ \ \textcolor{kw}{char}\ a[\textcolor{num}{1026}];}%
 \linecode{\ \ \ \ \textcolor{kw}{char}\ b[\textcolor{num}{1026}];}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ i,\ n,\ pos;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ n,\ pos;}%
 \linecode{\ \ \ \ \textcolor{fn}{fgets}(a,\ \textcolor{kw}{sizeof}(a),\ stdin);}%
-\linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ a[i]\ !=\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (a[i]\ ==\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}r}\textcolor{str}{'}\ ||\ a[i]\ ==\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}n}\textcolor{str}{'})\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ a[i]\ =\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{break};}%
-\linecode{\ \ \ \ \ \ \ \ \}}%
-\linecode{\ \ \ \ \}}%
+\linecode{\ \ \ \ a[\textcolor{fn}{strcspn}(a,\ \textcolor{str}{"}\textcolor{str}{\textbackslash{}r}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"})]\ =\ \textcolor{str}{'}\textcolor{str}{\textbackslash{}0}\textcolor{str}{'};}%
 \linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&n);}%
 \linecode{\ \ \ \ pos\ =\ \textcolor{fn}{fin}(a,\ n,\ b);}%
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 找到目标单词才改动原句。}\ */}}%
@@ -2437,48 +2318,49 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{34}{农副产品销售额排序}{不明确}
+\clearpage
+\problem{a}{q}{34}{农副产品销售额排序}{不明确}
 {\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 用临时结构体交换两条完整记录。这里还要保留同额产品的输入顺序，所以每次只交换相邻且顺序错误的记录。销售额等于销量乘以单价。按销售额从小到大进行冒泡排序，比较相邻的两种产品，每趟将一个较大的销售额移至末尾。\par\smallskip
-{\sffamily\bfseries 注意/提示}\quad 只有左边的销售额严格更大时才交换。这样相同销售额的记录不会越过彼此。交换整个结构体，编号、名称和价格才能保持对应。例如 A、B、C 的销售额依次为 8、8、5。若直接交换 A 和 C，结果是 C、B、A，两条同额记录颠倒了。改为先交换 B 和 C，再交换 A 和 C，就得到 C、A、B。标准库的 {\ttfamily\color{ink}qsort} 不保证相等元素的相对顺序。若改用它，可额外保存录入序号，在销售额相等时按序号升序排列。\par\smallskip
+{\sffamily\bfseries 思路}\quad 将单价换算成整数分，再乘以销量。比较相邻两条记录的销售额，左边较大时交换整条记录。每一趟把未排序部分的最大值移到末尾。\par\smallskip
+{\sffamily\bfseries 注意/提示}\quad 例如，3 件单价 0.10 元的产品和 1 件单价 0.30 元的产品，销售额都是 30 分。换算时先乘以 100，再加 0.5 后取整，避免直接截断使单价少一分。销售额相等时不交换。\par\smallskip
 }\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.1pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{struct}\ fruitinfo}%
 \linecode{\{}%
 \linecode{\ \ \ \ \textcolor{kw}{int}\ id;}%
 \linecode{\ \ \ \ \textcolor{kw}{char}\ name[\textcolor{num}{21}];}%
-\linecode{\ \ \ \ \textcolor{kw}{double}\ quantity;}%
-\linecode{\ \ \ \ \textcolor{kw}{double}\ price;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ quantity;}%
+\linecode{\ \ \ \ \textcolor{kw}{long}\ cents;}%
 \linecode{\};}%
 \vskip4pt
 \linecode{\textcolor{cm}{/*\ {\sffamily 读入一条产品记录。}\ */}}%
 \linecode{\textcolor{kw}{void}\ \textcolor{fn}{set}(\textcolor{kw}{struct}\ fruitinfo\ *t)}%
 \linecode{\{}%
-\linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d\%20s\%lf\%lf}\textcolor{str}{"},\ \&t->id,\ t->name,\ \&t->quantity,\ \&t->price);}%
+\linecode{\ \ \ \ \textcolor{kw}{double}\ price;}%
+\linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d\%20s\%d\%lf}\textcolor{str}{"},\ \&t->id,\ t->name,\ \&t->quantity,\ \&price);}%
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 将单价从元换算为分。}\ */}}%
+\linecode{\ \ \ \ t->cents\ =\ (\textcolor{kw}{long})(price\ *\ \textcolor{num}{100}\ +\ \textcolor{num}{0.5});}%
 \linecode{\}}%
 \vskip4pt
 \linecode{\textcolor{cm}{/*\ {\sffamily 按题目规定的字段顺序输出。}\ */}}%
 \linecode{\textcolor{kw}{void}\ \textcolor{fn}{print}(\textcolor{kw}{struct}\ fruitinfo\ *t)}%
 \linecode{\{}%
-\linecode{\ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d\ \%s\ \%.2f\ \%.2f}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"},\ t->id,\ t->name,\ t->quantity,\ t->price);}%
+\linecode{\ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d\ \%s\ \%.2f\ \%.2f}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"},\ t->id,\ t->name,}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ (\textcolor{kw}{double})t->quantity,\ t->cents\ /\ \textcolor{num}{100.0});}%
 \linecode{\}}%
-\vskip4pt
 }\par
-
 \clearpage{\bfseries\large 34　农副产品销售额排序（续）}\par\medskip
-\sourcebox{12.4pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{void}\ \textcolor{fn}{sortfruit}(\textcolor{kw}{struct}\ fruitinfo\ *t)}%
 \linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ end;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ end,\ i;}%
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 每轮把当前最大销售额移到未排序部分的末尾。}\ */}}%
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (end\ =\ \textcolor{num}{5};\ end\ >\ \textcolor{num}{0};\ end--)\ \{}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ end;\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{double}\ a\ =\ t[i].quantity\ *\ t[i].price;}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{double}\ b\ =\ t[i\ +\ \textcolor{num}{1}].quantity\ *\ t[i\ +\ \textcolor{num}{1}].price;}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{long}\ a\ =\ t[i].quantity\ *\ t[i].cents;}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{long}\ b\ =\ t[i\ +\ \textcolor{num}{1}].quantity\ *\ t[i\ +\ \textcolor{num}{1}].cents;}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 仅在逆序时交换，销售额相等时保留录入顺序。}\ */}}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (a\ >\ b)\ \{}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{struct}\ fruitinfo\ temp\ =\ t[i];}%
@@ -2506,14 +2388,13 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-%
-\clearpage\problem{a}{q}{35}{显卡测试成绩排序}{2025 年计算机}
+\clearpage
+\problem{a}{q}{35}{显卡测试成绩排序}{2025 年计算机}
 {\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 先求三项成绩的平均值，再沿用第 34 题的相邻交换。平均分高的要排在前面，比较方向也要反过来。先算出每张显卡三项测试的平均值，再按平均值从高到低排序。仅当平均值相同时，才比较显存大小。\par\smallskip
-{\sffamily\bfseries 注意/提示}\quad 若两张卡的平均分为 4.671 和 4.672，显示时都可能写作 4.67，但原始分数仍有高低。应在输出时才格式化。平均分和显存都相同时不交换相邻记录，保留输入顺序。样例中，{\ttfamily\color{ink}x} 和 {\ttfamily\color{ink}y} 的三项成绩都是 4、5、5，平均分同为 $14/3$。因此看显存，24 的 {\ttfamily\color{ink}y} 排在 16 的 {\ttfamily\color{ink}x} 前面。若把两者显存都改为 16，就应当先输出 {\ttfamily\color{ink}x}。\par\smallskip
+{\sffamily\bfseries 思路}\quad 三项成绩之和越大，平均分越高。用整数总分排序，总分相同时比较显存。两者都相同时保留输入顺序。\par\smallskip
+{\sffamily\bfseries 注意/提示}\quad 样例中两张卡的总分都是 14，显存为 24 的 y 排在显存为 16 的 x 前面。计算平均分时除以 3.0，保留小数部分。\par\smallskip
 \inputrange{$1\leq n\leq 1000$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.1pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{typedef}\ \textcolor{kw}{struct}}%
@@ -2521,52 +2402,48 @@
 \linecode{\ \ \ \ \textcolor{kw}{int}\ id;}%
 \linecode{\ \ \ \ \textcolor{kw}{char}\ model[\textcolor{num}{30}];}%
 \linecode{\ \ \ \ \textcolor{kw}{int}\ memory;}%
-\linecode{\ \ \ \ \textcolor{kw}{double}\ scores[\textcolor{num}{3}];}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ scores[\textcolor{num}{3}];}%
+\linecode{\ \ \ \ \textcolor{kw}{long}\ sum;}%
 \linecode{\ \ \ \ \textcolor{kw}{double}\ avg\_score;}%
 \linecode{\}\ GPU;}%
 \vskip4pt
 \linecode{\textcolor{cm}{/*\ {\sffamily 读入显卡信息和每张卡的三项成绩。}\ */}}%
 \linecode{\textcolor{kw}{void}\ \textcolor{fn}{input}(GPU\ g[],\ \textcolor{kw}{int}\ n)}%
 \linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ j;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ i,\ j;}%
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ n;\ i++)\ \{}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d\%29s\%d}\textcolor{str}{"},\ \&g[i].id,\ g[i].model,\ \&g[i].memory);}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{0};\ j\ <\ \textcolor{num}{3};\ j++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%lf}\textcolor{str}{"},\ \&g[i].scores[j]);}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&g[i].scores[j]);}%
 \linecode{\ \ \ \ \ \ \ \ \}}%
 \linecode{\ \ \ \ \}}%
 \linecode{\}}%
-\vskip4pt
 }\par
-
 \clearpage{\bfseries\large 35　显卡测试成绩排序（续）}\par\medskip
-\sourcebox{12.4pt}{%
+\sourcebox{10.9pt}{%
 \linecode{\textcolor{kw}{void}\ \textcolor{fn}{process}(GPU\ g[],\ \textcolor{kw}{int}\ n)}%
 \linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ j;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ end;}%
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 每张卡单独求和，再除以测试次数。}\ */}}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ i,\ j,\ end;}%
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 三项成绩的总和与平均分的排序相同。}\ */}}%
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ n;\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{double}\ s\ =\ \textcolor{num}{0};}%
+\linecode{\ \ \ \ \ \ \ \ g[i].sum\ =\ \textcolor{num}{0};}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (j\ =\ \textcolor{num}{0};\ j\ <\ \textcolor{num}{3};\ j++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ s\ +=\ g[i].scores[j];}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ g[i].sum\ +=\ g[i].scores[j];}%
 \linecode{\ \ \ \ \ \ \ \ \}}%
-\vskip4pt
-\linecode{\ \ \ \ \ \ \ \ g[i].avg\_score\ =\ s\ /\ \textcolor{num}{3};}%
+\linecode{\ \ \ \ \ \ \ \ g[i].avg\_score\ =\ g[i].sum\ /\ \textcolor{num}{3.0};}%
 \linecode{\ \ \ \ \}}%
 \vskip4pt
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 逐轮比较相邻显卡，平均分高的排在前面。}\ */}}%
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (end\ =\ n\ -\ \textcolor{num}{1};\ end\ >\ \textcolor{num}{0};\ end--)\ \{}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ end;\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ GPU\ a\ =\ g[i];}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ GPU\ b\ =\ g[i\ +\ \textcolor{num}{1}];}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 平均分相同再比较显存大小。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ ((a.avg\_score\ <\ b.avg\_score)\ ||\ ((a.avg\_score\ ==\ b.avg\_score)\ \&\&\ (a.memory\ <\ b.memory)))\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ g[i]\ =\ b;}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 同分时显存较大的在前}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ g[i\ +\ \textcolor{num}{1}]\ =\ a;}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{const}\ GPU\ *a\ =\ \&g[i],\ *b\ =\ \&g[i\ +\ \textcolor{num}{1}];}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 主排序条件相同时，再比较第二项。}\ */}}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (a->sum\ <\ b->sum\ ||}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (a->sum\ ==\ b->sum\ \&\&}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ a->memory\ <\ b->memory))\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ GPU\ tmp\ =\ g[i];}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ g[i]\ =\ g[i\ +\ \textcolor{num}{1}];}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ g[i\ +\ \textcolor{num}{1}]\ =\ tmp;}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ \}}%
 \linecode{\ \ \ \ \ \ \ \ \}}%
 \linecode{\ \ \ \ \}}%
@@ -2592,24 +2469,24 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{36}{大语言模型加权排名}{2025 年计算机}
+\clearpage
+\problem{a}{q}{36}{大语言模型加权排名}{2025 年计算机}
 {\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 沿用第 35 题先算分再排序的顺序。同分时用 {\ttfamily\color{ink}strcmp} 决定先后。每项得分分别乘以 30、25、25 和 20，求和后再除以 100。预先把总分存入结构体，后续比较时直接使用。\par\smallskip
+{\sffamily\bfseries 思路}\quad 将四项得分分别乘以 30、25、25、20 后相加，得到以百分之一分为单位的整数。直接按这个整数降序排序，输出时再除以 100.0。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 同分时按名称的字典序升序排列。若 strcmp 的返回值大于 0，说明前一个名称应排在后面。\par\smallskip
 \inputrange{$1\leq n\leq 1000$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.1pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<string.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{typedef}\ \textcolor{kw}{struct}}%
 \linecode{\{}%
 \linecode{\ \ \ \ \textcolor{kw}{char}\ name[\textcolor{num}{51}];}%
-\linecode{\ \ \ \ \textcolor{kw}{double}\ language;}%
-\linecode{\ \ \ \ \textcolor{kw}{double}\ code;}%
-\linecode{\ \ \ \ \textcolor{kw}{double}\ speed;}%
-\linecode{\ \ \ \ \textcolor{kw}{double}\ emotion;}%
-\linecode{\ \ \ \ \textcolor{kw}{double}\ total;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ language;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ code;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ speed;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ emotion;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ total;}%
 \linecode{\}\ LLM;}%
 \vskip4pt
 \linecode{\textcolor{cm}{/*\ {\sffamily 读入模型名称和各项指标。}\ */}}%
@@ -2619,37 +2496,38 @@
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ n;\ i++)\ \{}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ p\ {\sffamily 指向当前记录，}p->name\ {\sffamily 即}\ llms[i].name\ */}}%
 \linecode{\ \ \ \ \ \ \ \ LLM\ *p\ =\ \&llms[i];}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%50s\%lf\%lf\%lf\%lf}\textcolor{str}{"},\ p->name,\ \&p->language,\ \&p->code,\ \&p->speed,\ \&p->emotion);}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%50s\%d\%d\%d\%d}\textcolor{str}{"},\ p->name,\ \&p->language,\ \&p->code,}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \&p->speed,\ \&p->emotion);}%
 \linecode{\ \ \ \ \}}%
 \linecode{\}}%
-\vskip4pt
 }\par
-
 \clearpage{\bfseries\large 36　大语言模型加权排名（续）}\par\medskip
-\sourcebox{12.4pt}{%
-\linecode{\textcolor{cm}{/*\ {\sffamily 各指标乘以对应权重后相加。}\ */}}%
+\sourcebox{10.9pt}{%
+\linecode{\textcolor{cm}{/*\ {\sffamily 先计算总分的}\ 100\ {\sffamily 倍，排序时直接比较整数。}\ */}}%
 \linecode{\textcolor{kw}{void}\ \textcolor{fn}{calculateTotal}(LLM\ llms[],\ \textcolor{kw}{int}\ n)}%
 \linecode{\{}%
 \linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ n;\ i++)\ \{}%
 \linecode{\ \ \ \ \ \ \ \ LLM\ *p\ =\ \&llms[i];}%
-\linecode{\ \ \ \ \ \ \ \ p->total\ =\ ((((\textcolor{num}{30}\ *\ p->language)\ +\ (\textcolor{num}{25}\ *\ p->code))\ +\ (\textcolor{num}{25}\ *\ p->speed))\ +\ (\textcolor{num}{20}\ *\ p->emotion))\ /\ \textcolor{num}{100};}%
+\linecode{\ \ \ \ \ \ \ \ p->total\ =\ \textcolor{num}{30}\ *\ p->language\ +\ \textcolor{num}{25}\ *\ p->code}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ +\ \textcolor{num}{25}\ *\ p->speed\ +\ \textcolor{num}{20}\ *\ p->emotion;}%
 \linecode{\ \ \ \ \}}%
 \linecode{\}}%
 \vskip4pt
 \linecode{\textcolor{kw}{void}\ \textcolor{fn}{sortLLMs}(LLM\ llms[],\ \textcolor{kw}{int}\ n)}%
 \linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ end;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ end,\ i;}%
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 通过相邻交换让高分模型排在前面。}\ */}}%
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (end\ =\ n\ -\ \textcolor{num}{1};\ end\ >\ \textcolor{num}{0};\ end--)\ \{}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ end;\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ LLM\ a\ =\ llms[i];}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ LLM\ b\ =\ llms[i\ +\ \textcolor{num}{1}];}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 同分时按模型名称的字典序升序排列。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ ((a.total\ <\ b.total)\ ||\ ((a.total\ ==\ b.total)\ \&\&\ (\textcolor{fn}{strcmp}(a.name,\ b.name)\ >\ \textcolor{num}{0})))\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ llms[i]\ =\ b;}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ llms[i\ +\ \textcolor{num}{1}]\ =\ a;}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{const}\ LLM\ *a\ =\ \&llms[i],\ *b\ =\ \&llms[i\ +\ \textcolor{num}{1}];}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 主排序条件相同时，再比较第二项。}\ */}}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (a->total\ <\ b->total\ ||}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (a->total\ ==\ b->total\ \&\&}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{strcmp}(a->name,\ b->name)\ >\ \textcolor{num}{0}))\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ LLM\ tmp\ =\ llms[i];}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ llms[i]\ =\ llms[i\ +\ \textcolor{num}{1}];}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ llms[i\ +\ \textcolor{num}{1}]\ =\ tmp;}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ \}}%
 \linecode{\ \ \ \ \ \ \ \ \}}%
 \linecode{\ \ \ \ \}}%
@@ -2660,7 +2538,7 @@
 \linecode{\{}%
 \linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ n;\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d\ \%s\ \%.2f}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"},\ i\ +\ \textcolor{num}{1},\ llms[i].name,\ llms[i].total);}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%d\ \%s\ \%.2f}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"},\ i\ +\ \textcolor{num}{1},\ llms[i].name,\ llms[i].total\ /\ \textcolor{num}{100.0});}%
 \linecode{\ \ \ \ \}}%
 \linecode{\}}%
 \vskip4pt
@@ -2676,13 +2554,13 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{37}{学生成绩查询与统计}{不明确}
+\clearpage
+\problem{a}{q}{37}{学生成绩查询与统计}{不明确}
 {\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 先按学号排序，再记录最高分学生的下标。这样遇到同分时，保留先找到的学生就能选出学号较小者。将学号保存为等长数字串，既能保留前导零，又能通过字典序比较学号大小。排好序后，一次遍历即可累计成绩并记录最高分学生的位置。\par\smallskip
+{\sffamily\bfseries 思路}\quad 学号用等长数字串保存，可以保留前导零。先按学号的字典序升序排列，再边输出边累计成绩，并记录最高分学生的下标。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 只在遇到更高分数时更新下标，就会保留排序后的第一名最高分学生。查询学号时，遍历结束仍未找到才返回 $-1$。\par\smallskip
 }\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.1pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<string.h>}}%
 \vskip4pt
@@ -2707,13 +2585,11 @@
 \linecode{\}}%
 \vskip4pt
 }\par
-
 \clearpage{\bfseries\large 37　学生成绩查询与统计（续）}\par\medskip
-\sourcebox{12.4pt}{%
+\sourcebox{11.4pt}{%
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
 \linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ end;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ i,\ end;}%
 \linecode{\ \ \ \ Student\ a[\textcolor{num}{10}];}%
 \linecode{\ \ \ \ \textcolor{kw}{char}\ query[\textcolor{num}{32}];}%
 \linecode{\ \ \ \ \textcolor{kw}{int}\ sum\ =\ \textcolor{num}{0};}%
@@ -2751,13 +2627,13 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{38}{运动会班级排名}{2026 年微电子}
+\clearpage
+\problem{a}{q}{38}{运动会班级排名}{2026 年微电子}
 {\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 排序时交换整条记录。把排名规则单独写成 {\ttfamily\color{ink}before}，循环里只需判断后一个班是否应排到前面。先比较综合成绩，再比较田赛成绩，最后比较班级编号。前两项较大者优先，最后一项较小者优先。\par\smallskip
+{\sffamily\bfseries 思路}\quad 两项成绩之和越大，平均分越高。先比较两项成绩的整数和，再比较田赛成绩，最后比较班级编号。前两项较大者优先，编号较小者优先。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad Epsilon 和 Alpha 的总成绩都是 35 分，但前者的田赛成绩为 40 分，高于后者的 35 分。因此只给 Epsilon 添加冠军标记。\par\smallskip
 }\smallskip{\bfseries 参考代码}\par
-\sourcebox{11.2pt}{%
+\sourcebox{11.4pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{struct}\ ClassScore\ \{}%
@@ -2769,10 +2645,12 @@
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{before}(\textcolor{kw}{struct}\ ClassScore\ a,\ \textcolor{kw}{struct}\ ClassScore\ b)}%
 \linecode{\{}%
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 总成绩优先，其次田赛成绩，最后比较编号。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{if}\ (a.total\ !=\ b.total)}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{return}\ a.total\ >\ b.total;}%
-\linecode{\ \ \ \ \textcolor{kw}{if}\ (a.field\ !=\ b.field)}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{return}\ a.field\ >\ b.field;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ x\ =\ (\textcolor{kw}{int})a.track\ +\ (\textcolor{kw}{int})a.field;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ y\ =\ (\textcolor{kw}{int})b.track\ +\ (\textcolor{kw}{int})b.field;}%
+\linecode{\ \ \ \ \textcolor{kw}{if}\ (x\ !=\ y)}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{return}\ x\ >\ y;}%
+\linecode{\ \ \ \ \textcolor{kw}{if}\ ((\textcolor{kw}{int})a.field\ !=\ (\textcolor{kw}{int})b.field)}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{return}\ (\textcolor{kw}{int})a.field\ >\ (\textcolor{kw}{int})b.field;}%
 \linecode{\ \ \ \ \textcolor{kw}{return}\ a.cid\ <\ b.cid;}%
 \linecode{\}}%
 \vskip4pt
@@ -2804,13 +2682,13 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{39}{机房筛选与排序}{2024 年计算机}
+\clearpage
+\problem{a}{q}{39}{机房筛选与排序}{2024 年计算机}
 {\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 用第 21 题的 {\ttfamily\color{ink}k} 记录已写入的条数。把“没出现过”换成“容量符合要求”，再对这部分记录排序。先筛选后排序。依次把满足容量要求的机房写入结果数组，设实际写入的条数为 $k$。排序和输出时都只访问这 $k$ 条记录。\par\smallskip
-{\sffamily\bfseries 注意/提示}\quad 若 $k=0$，直接输出 not found。其余情况先按容量升序排列，容量相同再比较编号。\par\smallskip
+{\sffamily\bfseries 思路}\quad 先把容量达标的机房依次写入结果数组，用 {\ttfamily\color{ink}count} 记录实际写入的条数。只对这些记录排序，容量小的排在前面，容量相同再比较编号。\par\smallskip
+{\sffamily\bfseries 注意/提示}\quad 当 {\ttfamily\color{ink}count} 为 0 时，输出 {\ttfamily\color{ink}not\ found}。机房编号按字符串比较，例如 {\ttfamily\color{ink}10} 排在 {\ttfamily\color{ink}2} 前面。\par\smallskip
 \inputrange{$1\leq n\leq 1000$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.1pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<string.h>}}%
 \vskip4pt
@@ -2845,22 +2723,22 @@
 \linecode{\}}%
 \vskip4pt
 }\par
-
 \clearpage{\bfseries\large 39　机房筛选与排序（续）}\par\medskip
-\sourcebox{12.4pt}{%
+\sourcebox{11.4pt}{%
 \linecode{\textcolor{kw}{void}\ \textcolor{fn}{Sortrooms}(\textcolor{kw}{struct}\ classroom\ *rooms,\ \textcolor{kw}{int}\ n)}%
 \linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ end;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ end,\ i;}%
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 仅排序已经筛出的机房。}\ */}}%
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (end\ =\ n\ -\ \textcolor{num}{1};\ end\ >\ \textcolor{num}{0};\ end--)\ \{}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ end;\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{struct}\ classroom\ a\ =\ rooms[i];}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{struct}\ classroom\ b\ =\ rooms[i\ +\ \textcolor{num}{1}];}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 先比较容量，再按编号的字典序打破平局。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ ((a.Capacity\ >\ b.Capacity)\ ||\ ((a.Capacity\ ==\ b.Capacity)\ \&\&\ (\textcolor{fn}{strcmp}(a.id,\ b.id)\ >\ \textcolor{num}{0})))\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rooms[i]\ =\ b;}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rooms[i\ +\ \textcolor{num}{1}]\ =\ a;}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{const}\ \textcolor{kw}{struct}\ classroom\ *a\ =\ \&rooms[i],\ *b\ =\ \&rooms[i\ +\ \textcolor{num}{1}];}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 主排序条件相同时，再比较第二项。}\ */}}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (a->Capacity\ >\ b->Capacity\ ||}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (a->Capacity\ ==\ b->Capacity\ \&\&}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{fn}{strcmp}(a->id,\ b->id)\ >\ \textcolor{num}{0}))\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{struct}\ classroom\ tmp\ =\ rooms[i];}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rooms[i]\ =\ rooms[i\ +\ \textcolor{num}{1}];}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ rooms[i\ +\ \textcolor{num}{1}]\ =\ tmp;}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ \}}%
 \linecode{\ \ \ \ \ \ \ \ \}}%
 \linecode{\ \ \ \ \}}%
@@ -2882,9 +2760,7 @@
 \linecode{\{}%
 \linecode{\ \ \ \ \textcolor{kw}{struct}\ classroom\ rooms[\textcolor{num}{1000}];}%
 \linecode{\ \ \ \ \textcolor{kw}{struct}\ classroom\ result[\textcolor{num}{1000}];}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ n;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ cap;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ count;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ n,\ cap,\ count;}%
 \linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d\%d}\textcolor{str}{"},\ \&n,\ \&cap);}%
 \linecode{\ \ \ \ \textcolor{fn}{Loadrooms}(rooms,\ n);}%
 \linecode{\ \ \ \ count\ =\ \textcolor{fn}{Findrooms}(rooms,\ n,\ cap,\ result);}%
@@ -2894,13 +2770,13 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{40}{学生综合成绩排序与标记}{2026 年自动化}
+\clearpage
+\problem{a}{q}{40}{学生综合成绩排序与标记}{2026 年自动化}
 {\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 把第 38 题的班级换成学生。对照修改三处即可，分别是总分公式、同分时比较的字段和第一行的标记。按实践成绩的 60\% 和理论成绩的 40\% 计算综合成绩。按综合成绩降序、实践成绩降序、学号升序排列。排序后只在第一行末尾添加 {\ttfamily\color{ink}*TOP*}。\par\smallskip
-{\sffamily\bfseries 注意/提示}\quad 学号 9 的学生实践 90 分、理论 85 分，学号 1 的学生实践 80 分、理论 100 分。两人的综合成绩都是 88 分。若这是最高分，实践成绩更高的 9 号排在首行并获得标记。只有实践成绩也相同时才比较学号。代码中 {\ttfamily\color{ink}(3.0\ *\ practice\ +\ 2.0\ *\ theory)\ /\ 5} 与 {\ttfamily\color{ink}0.6\ *\ practice\ +\ 0.4\ *\ theory} 数学等价，可减少乘以小数带来的浮点误差。\par\smallskip
+{\sffamily\bfseries 思路}\quad 把实践成绩乘以 3，理论成绩乘以 2，再相加，得到综合成绩的 5 倍。直接比较这个整数即可。同分时先看实践成绩，再看学号。\par\smallskip
+{\sffamily\bfseries 注意/提示}\quad 样例中，Wang、Liu 和 Zhang 的综合成绩都是 88 分。Wang 和 Liu 的实践成绩更高，均为 90 分。Wang 的学号较小，因此只有 Wang 获得标记。\par\smallskip
 }\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.1pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{struct}\ Student\ \{}%
@@ -2912,17 +2788,17 @@
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{before}(\textcolor{kw}{struct}\ Student\ a,\ \textcolor{kw}{struct}\ Student\ b)}%
 \linecode{\{}%
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 先比较综合成绩，再比较实践成绩，最后比较学号。}\ */}}%
-\linecode{\ \ \ \ \textcolor{kw}{if}\ (a.total\ !=\ b.total)}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{return}\ a.total\ >\ b.total;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ x\ =\ \textcolor{num}{3}\ *\ (\textcolor{kw}{int})a.practice\ +\ \textcolor{num}{2}\ *\ (\textcolor{kw}{int})a.theory;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ y\ =\ \textcolor{num}{3}\ *\ (\textcolor{kw}{int})b.practice\ +\ \textcolor{num}{2}\ *\ (\textcolor{kw}{int})b.theory;}%
+\linecode{\ \ \ \ \textcolor{kw}{if}\ (x\ !=\ y)}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{return}\ x\ >\ y;}%
 \linecode{\ \ \ \ \textcolor{kw}{if}\ (a.practice\ !=\ b.practice)}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{return}\ a.practice\ >\ b.practice;}%
 \linecode{\ \ \ \ \textcolor{kw}{return}\ a.id\ <\ b.id;}%
 \linecode{\}}%
-\vskip4pt
 }\par
-
 \clearpage{\bfseries\large 40　学生综合成绩排序与标记（续）}\par\medskip
-\sourcebox{12.4pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
 \linecode{\{}%
 \linecode{\ \ \ \ \textcolor{kw}{struct}\ Student\ a[\textcolor{num}{5}],\ tmp;}%
@@ -2951,13 +2827,13 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{41}{员工工资与部门最高薪}{2025 年微电子}
+\clearpage
+\problem{a}{q}{41}{员工工资与部门最高薪}{2025 年微电子}
 {\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 第 37 题用一个下标记住全班最高分学生的位置。这里每个部门需要一个下标，按第 21 题保序去重的办法依次登记新部门。按部门首次出现的顺序建立下标表。每个下标指向该部门当前工资最高的员工。读入新员工时查找所属部门，只有工资严格更高才替换代表。\par\smallskip
-{\sffamily\bfseries 注意/提示}\quad 读完所有记录后才能确定全体均薪，再遍历一次才能统计高于均薪的人数。\par\smallskip
+{\sffamily\bfseries 思路}\quad 按部门首次出现的顺序记录各部门最高薪员工的下标。遇到同部门的员工时，只有工资更高才更新下标。\par\smallskip
+{\sffamily\bfseries 注意/提示}\quad 工资乘以总人数若大于工资总和，就说明该员工的工资高于平均工资。统计人数时无需对平均工资取舍。\par\smallskip
 \inputrange{$1\leq n\leq 1000$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.1pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<string.h>}}%
 \vskip4pt
@@ -2967,13 +2843,12 @@
 \linecode{\ \ \ \ \textcolor{cm}{/*\ UTF-8\ {\sffamily 下为每个字符预留至多}\ 4\ {\sffamily 字节}\ */}}%
 \linecode{\ \ \ \ \textcolor{kw}{char}\ name[\textcolor{num}{25}];}%
 \linecode{\ \ \ \ \textcolor{kw}{char}\ dept[\textcolor{num}{81}];}%
-\linecode{\ \ \ \ \textcolor{kw}{double}\ salary;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ salary;}%
 \linecode{\}\ Employee;}%
 \vskip4pt
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
 \linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ g;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ i,\ g;}%
 \linecode{\ \ \ \ Employee\ a[\textcolor{num}{1000}];}%
 \linecode{\ \ \ \ \textcolor{kw}{int}\ n;}%
 \linecode{\ \ \ \ \textcolor{kw}{int}\ best[\textcolor{num}{1000}];}%
@@ -2983,27 +2858,24 @@
 \linecode{\ \ \ \ \textcolor{kw}{double}\ average;}%
 \linecode{\ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&n);}%
 }\par
-
 \clearpage{\bfseries\large 41　员工工资与部门最高薪（续）}\par\medskip
-\sourcebox{12.4pt}{%
+\sourcebox{11.4pt}{%
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 读入员工信息并累计工资。}\ */}}%
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ n;\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d\%24s\%80s\%lf}\textcolor{str}{"},\ \&a[i].id,\ a[i].name,\ a[i].dept,\ \&a[i].salary);}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d\%24s\%80s\%d}\textcolor{str}{"},\ \&a[i].id,\ a[i].name,\ a[i].dept,\ \&a[i].salary);}%
 \linecode{\ \ \ \ \ \ \ \ total\ +=\ a[i].salary;}%
 \linecode{\ \ \ \ \ \ \ \ g\ =\ \textcolor{num}{0};}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 在已有部门中查找当前员工所属的部门。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{while}\ ((g\ <\ groups)\ \&\&\ (\textcolor{fn}{strcmp}(a[best[g]].dept,\ a[i].dept)\ !=\ \textcolor{num}{0}))\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{while}\ (g\ <\ groups\ \&\&\ \textcolor{fn}{strcmp}(a[best[g]].dept,\ a[i].dept)\ !=\ \textcolor{num}{0})\ \{}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ g++;}%
 \linecode{\ \ \ \ \ \ \ \ \}}%
 \vskip4pt
 \linecode{\ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 首次遇到该部门时，将当前员工作为候选。}\ */}}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (g\ ==\ groups)\ \{}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ best[groups++]\ =\ i;}%
-\linecode{\ \ \ \ \ \ \ \ \}\ \textcolor{kw}{else}\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 只在工资更高时替换，平薪保留先录入者。}\ */}}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (a[i].salary\ >\ a[best[g]].salary)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ best[g]\ =\ i;}%
-\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \}}%
+\linecode{\ \ \ \ \ \ \ \ \}\ \textcolor{kw}{else}\ \textcolor{kw}{if}\ (a[i].salary\ >\ a[best[g]].salary)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{cm}{/*\ {\sffamily 同薪时保留先录入的人。}\ */}}%
+\linecode{\ \ \ \ \ \ \ \ \ \ \ \ best[g]\ =\ i;}%
 \linecode{\ \ \ \ \ \ \ \ \}}%
 \linecode{\ \ \ \ \}}%
 \vskip4pt
@@ -3015,9 +2887,9 @@
 \linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{printf}(\textcolor{str}{"}\textcolor{str}{\%s\ \%d\ \%s}\textcolor{str}{\textbackslash{}n}\textcolor{str}{"},\ p.name,\ p.id,\ p.dept);}%
 \linecode{\ \ \ \ \}}%
 \vskip4pt
-\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 均薪已确定，再统计严格高于均薪的人数。}\ */}}%
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 两边同乘人数，避免用舍入后的均薪作比较。}\ */}}%
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{0};\ i\ <\ n;\ i++)\ \{}%
-\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (a[i].salary\ >\ average)\ \{}%
+\linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ ((\textcolor{kw}{double})a[i].salary\ *\ n\ >\ total)\ \{}%
 \linecode{\ \ \ \ \ \ \ \ \ \ \ \ above++;}%
 \linecode{\ \ \ \ \ \ \ \ \}}%
 \linecode{\ \ \ \ \}}%
@@ -3026,20 +2898,18 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{42}{枚举山峰区间}{2025 年计算机}
+\clearpage
+\problem{a}{q}{42}{枚举山峰区间}{2025 年计算机}
 {\fontsize{10.8}{16.7}\selectfont
 {\sffamily\bfseries 思路}\quad 第 6 题找到的峰顶恰好对应半径为 1 的区间。要继续向外扩展，可以用相邻位置已算出的结果推下一项。从左往右算 {\ttfamily\color{ink}up[i]}，表示走到下标 {\ttfamily\color{ink}i} 时已经连续上升了几步。再从右往左算 {\ttfamily\color{ink}down[i]}，表示从 {\ttfamily\color{ink}i} 向右能连续下降几步。两者的较小值就是以该位置为峰顶的最大半径。\par\smallskip
 {\sffamily\bfseries 注意/提示}\quad 固定峰顶 $i$，半径 $r$ 从大到小取值，左端点 $i-r$ 就从小到大变化。相邻峰的坡段至多在谷底相接，因此按峰顶从左向右枚举即可。样例中，下标 3 处的 7 是峰顶。左侧从 1 到 7 连升 3 步，右侧从 7 到 1 连降 3 步。半径依次取 3、2、1，便依次输出 {\ttfamily\color{ink}[0,6]3}、{\ttfamily\color{ink}[1,5]3}、{\ttfamily\color{ink}[2,4]3}。\par\smallskip
 \inputrange{$1\leq n\leq 1000$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.1pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \vskip4pt
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{main}(\textcolor{kw}{void})}%
 \linecode{\{}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ peak;}%
-\linecode{\ \ \ \ \textcolor{kw}{int}\ r;}%
+\linecode{\ \ \ \ \textcolor{kw}{int}\ i,\ peak,\ r;}%
 \linecode{\ \ \ \ \textcolor{kw}{int}\ n;}%
 \linecode{\ \ \ \ \textcolor{kw}{int}\ a[\textcolor{num}{1000}];}%
 \linecode{\ \ \ \ \textcolor{kw}{int}\ up[\textcolor{num}{1000}]\ =\ \{\textcolor{num}{0}\};}%
@@ -3050,10 +2920,6 @@
 \linecode{\ \ \ \ \ \ \ \ \textcolor{fn}{scanf}(\textcolor{str}{"}\textcolor{str}{\%d}\textcolor{str}{"},\ \&a[i]);}%
 \linecode{\ \ \ \ \}}%
 \vskip4pt
-}\par
-
-\clearpage{\bfseries\large 42　枚举山峰区间（续）}\par\medskip
-\sourcebox{12.4pt}{%
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 从左往右统计每个位置之前连续上升的步数。}\ */}}%
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{1};\ i\ <\ n;\ i++)\ \{}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (a[i]\ >\ a[i\ -\ \textcolor{num}{1}])\ \{}%
@@ -3061,6 +2927,9 @@
 \linecode{\ \ \ \ \ \ \ \ \}}%
 \linecode{\ \ \ \ \}}%
 \vskip4pt
+}\par
+\clearpage{\bfseries\large 42　枚举山峰区间（续）}\par\medskip
+\sourcebox{12.6pt}{%
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 从右往左统计之后连续下降的步数。}\ */}}%
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ n\ -\ \textcolor{num}{2};\ i\ >=\ \textcolor{num}{0};\ i--)\ \{}%
 \linecode{\ \ \ \ \ \ \ \ \textcolor{kw}{if}\ (a[i]\ >\ a[i\ +\ \textcolor{num}{1}])\ \{}%
@@ -3088,13 +2957,13 @@
 \linecode{\ \ \ \ \textcolor{kw}{return}\ \textcolor{num}{0};}%
 \linecode{\}}%
 }\par
-
-\clearpage\problem{a}{q}{43}{快递重量统计与排序}{2026 年计算机}
+\clearpage
+\problem{a}{q}{43}{快递重量统计与排序}{2026 年计算机}
 {\fontsize{10.8}{16.7}\selectfont
-{\sffamily\bfseries 思路}\quad 先找最重和最轻快递的下标，再用第 39 题的方法筛选，最后按第 34 题的方法交换相邻记录。先保留原数组，再把入选的记录放进另一个数组排序。第一遍扫描记录最重、最轻快递的下标。只有重量严格更大或更小时才替换，从而在并列时保留最早输入的记录。\par\smallskip
-{\sffamily\bfseries 注意/提示}\quad 阈值是最大值和最小值的平均数。若两者为 25 和 8，阈值为 16.5，重量为 16 的记录也应入选。对入选的 $k$ 条记录按重量降序、编号字典序升序排列。重量和编号都相同时，相邻记录不交换，保留输入顺序。{\ttfamily\color{ink}stats} 需要交给主函数三个结果。用 {\ttfamily\color{ink}return} 返回平均值，另外两个下标通过指针写回。调用时传入 {\ttfamily\color{ink}\&hi}，函数里写 {\ttfamily\color{ink}*hi\ =\ i}，改的就是主函数中的 {\ttfamily\color{ink}hi}。\par\smallskip
+{\sffamily\bfseries 思路}\quad 先记录最重和最轻快递的下标，重量相同时保留最先输入的记录。再把低于两者平均重量的记录复制到另一个数组，按重量降序、编号字典序升序排列。\par\smallskip
+{\sffamily\bfseries 注意/提示}\quad 最重为 25、最轻为 8 时，筛选阈值为 16.5，重量为 16 的快递也应入选。{\ttfamily\color{ink}stats} 用返回值传出平均重量，用两个指针传出下标。重量和编号都相同时不交换。\par\smallskip
 \inputrange{$1\leq N\leq 1000$}}\smallskip{\bfseries 参考代码}\par
-\sourcebox{12.1pt}{%
+\sourcebox{12.6pt}{%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<stdio.h>}}%
 \linecode{\textcolor{kw}{\#}\textcolor{kw}{include}\ \textcolor{str}{<string.h>}}%
 \vskip4pt
@@ -3114,6 +2983,7 @@
 \linecode{\textcolor{kw}{double}\ \textcolor{fn}{stats}(Parcel\ a[],\ \textcolor{kw}{int}\ n,\ \textcolor{kw}{int}\ *hi,\ \textcolor{kw}{int}\ *lo)}%
 \linecode{\{}%
 \linecode{\ \ \ \ \textcolor{kw}{int}\ i;}%
+\linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 先以第一条记录作为最重、最轻的候选。}\ */}}%
 \linecode{\ \ \ \ *hi\ =\ *lo\ =\ \textcolor{num}{0};}%
 \linecode{\ \ \ \ \textcolor{cm}{/*\ {\sffamily 只在严格更重或更轻时更新，平局保留首条。}\ */}}%
 \linecode{\ \ \ \ \textcolor{kw}{for}\ (i\ =\ \textcolor{num}{1};\ i\ <\ n;\ i++)\ \{}%
@@ -3126,9 +2996,8 @@
 \linecode{\}}%
 \vskip4pt
 }\par
-
 \clearpage{\bfseries\large 43　快递重量统计与排序（续）}\par\medskip
-\sourcebox{12.4pt}{%
+\sourcebox{10.9pt}{%
 \linecode{\textcolor{kw}{int}\ \textcolor{fn}{selectSort}(Parcel\ a[],\ \textcolor{kw}{int}\ n,\ \textcolor{kw}{double}\ avg,\ Parcel\ b[])}%
 \linecode{\{}%
 \linecode{\ \ \ \ \textcolor{kw}{int}\ i,\ end,\ k\ =\ \textcolor{num}{0};}%
